@@ -1,0 +1,202 @@
+/* The pipeline figure: four numbered stages one under another, inside the text column. From 1200 px a stage is its
+   text and its digital counterpart (a small reference card) on the left and its physical part on the right; below,
+   the same pieces stack. Every part keeps its natural height; every text is at least caption size; code, log lines
+   and labels stay on one line. */
+.pl-fig > .cap { margin-top: 1.5rem; }
+.pl { display: flex; flex-direction: column; gap: 2rem; }
+.pl-stage { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem var(--gap); align-items: start; padding-top: 1.25rem; border-top: var(--w1) solid var(--rule); }
+.pl-side { display: flex; flex-direction: column; gap: .75rem; }
+.pl-head { display: flex; align-items: center; gap: .625rem; font-size: var(--t-lead); line-height: var(--l-lead); font-weight: 700; }
+.pl-head .wnum { font-size: var(--t-cap); font-weight: 400; }
+.pl-desc { text-wrap: pretty; }
+.pl-desc .katex, .pl-tabs .katex { font-size: 1.05em; }
+.pl-dig, .pl-phy { display: flex; flex-direction: column; gap: .5rem; container-type: inline-size; }
+.pl-dig { container-name: pl-dig; margin-top: .5rem; }
+.pl-phy { container-name: pl-phy; }
+/* what a part is: the row's tag, then its name */
+.pl-lab { display: flex; align-items: center; gap: .625rem; font-size: var(--t-cap); line-height: var(--l-cap); color: var(--ink-soft); white-space: nowrap; }
+.pl-tag { padding-inline: .5rem; border-radius: var(--r1); color: var(--surface); font-weight: 700; }
+.pl-tag[data-row="d"] { background: var(--haze-deep); }
+.pl-tag[data-row="p"] { background: var(--teal-deep); }
+.pl-arrow { display: block; flex: none; width: 2rem; height: .75rem; overflow: visible; fill: none; stroke: var(--ink-soft); stroke-width: 3;
+  stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---- shared pieces ---- */
+/* a reference card of the digital row: dashed, on a haze tint */
+.pl-ref { padding: .375rem; border: var(--w1) dashed var(--haze); border-radius: var(--r1); background: color-mix(in srgb, var(--haze-tint) 45%, transparent); }
+/* an application window: a title bar with three dots, then its content */
+.pl-win { display: flex; flex-direction: column; border-radius: var(--r2); overflow: hidden; background: var(--surface); box-shadow: var(--shadow); }
+.pl-bar { display: flex; align-items: center; gap: .5rem; min-height: 2.5rem; padding: .25rem .75rem; background: var(--ink-4); border-bottom: 1px solid var(--rule);
+  font-size: var(--t-cap); line-height: var(--l-cap); }
+.pl-dots { display: flex; gap: .3125rem; }
+.pl-dots i { width: .625rem; height: .625rem; border-radius: 50%; background: var(--rule); }
+.pl-title { display: inline-flex; align-items: center; gap: .375rem; margin-inline: auto; white-space: nowrap; }
+.pl-title img { width: auto; height: 1rem; }
+/* a verdict of the fail-to-pass check */
+.pl-vd { display: inline-flex; align-items: center; gap: .5rem; height: 2rem; padding: 0 .875rem 0 .25rem; border-radius: var(--r-pill);
+  font-size: var(--t-cap); line-height: 1; font-weight: 700; white-space: nowrap; }
+.pl-vd[data-state="fail"] { background: var(--fail-tint); box-shadow: inset 0 0 0 var(--w1) var(--fail); color: var(--fail); }
+.pl-vd[data-state="pass"] { background: var(--teal-tint); box-shadow: inset 0 0 0 var(--w1) var(--teal-deep); color: var(--teal-deep); }
+.t-cmd { color: var(--ink-soft); }
+.t-bad, .t-del { color: var(--fail); }
+.t-add, .t-good { color: var(--teal-deep); }
+.t-agent { color: var(--ink-soft); font-weight: 700; }
+
+/* ---- 1 task source ---- */
+.pl-tasks { display: flex; flex-direction: column; gap: .25rem; }
+.pl-tasks li { flex: 1; display: flex; align-items: center; gap: .5rem; padding: .25rem .5rem; border-radius: var(--r1); background: var(--surface);
+  font-size: var(--t-cap); line-height: var(--l-cap); white-space: nowrap; }
+.pl-tasks img { flex: none; width: 1rem; height: 1rem; object-fit: contain; }
+
+.pl-guide { padding: 1rem; }
+.pl-kicker { display: flex; align-items: center; gap: .5rem; }
+.pl-kicker img { width: auto; height: 1.25rem; }
+.pl-guide .guide-title { font-size: var(--t-lead); line-height: var(--l-lead); padding-bottom: .75rem; margin-bottom: .75rem; }
+/* a step: its picture, its text, and the question it leaves open (under the text on a narrow part) */
+.pl-steps { gap: 1rem; }
+.pl-steps > li { display: grid; grid-template-columns: 6rem minmax(0, 1fr); align-items: center; gap: .5rem .75rem; }
+.pl-steps .gpic { width: 100%; aspect-ratio: 4 / 3; }
+.pl-steps .gpic b { width: 1.5rem; height: 1.5rem; left: .25rem; top: .25rem; font-size: var(--t-cap); }
+.pl-steps .gtxt { font-size: var(--t-body); line-height: 1.35; }
+.pl-steps .note { grid-column: 1 / -1; font-size: var(--t-cap); line-height: var(--l-cap); padding: .375rem .75rem; text-align: center; white-space: nowrap; }
+@container pl-phy (min-width: 36rem) {
+  .pl-guide { padding: 1.5rem; }
+  .pl-steps { display: grid; grid-template-columns: 6rem minmax(0, 1fr) auto; column-gap: 1rem; }
+  .pl-steps > li { grid-column: 1 / -1; grid-template-columns: subgrid; }
+  .pl-steps .note { grid-column: auto; }
+}
+
+/* ---- 2 environment construction ---- */
+.pl-apps { position: relative; width: 100%; max-width: 26rem; aspect-ratio: 5 / 2; }
+.pl-app { position: absolute; top: .5rem; bottom: .5rem; width: 35%; display: flex; flex-direction: column; border-radius: var(--r1); overflow: hidden;
+  background: var(--surface); box-shadow: var(--shadow); }
+.pl-app:nth-child(1) { left: .5%; rotate: -1.5deg; }
+.pl-app:nth-child(2) { left: 32.5%; rotate: 1deg; }
+.pl-app:nth-child(3) { left: 64.5%; rotate: 1.5deg; }
+.pl-app .pl-bar { min-height: 2rem; padding-inline: .375rem; gap: .25rem; }
+.pl-app .pl-title { gap: .25rem; margin-inline: 0; }   /* left, in the part the next window leaves visible */
+.pl-app .pl-dots { gap: .25rem; }
+.pl-app .pl-dots i { width: .375rem; height: .375rem; }
+.pl-app > img { flex: 1; min-height: 0; width: 100%; object-fit: cover; object-position: left top; opacity: .8; }
+
+.pl-ide .pl-title b { font-weight: 700; }
+.pl-prompt { display: flex; gap: .375rem; padding: .5rem; background: color-mix(in srgb, var(--cream) 50%, var(--surface)); border-bottom: 1px solid var(--cream);
+  font-size: var(--t-cap); line-height: var(--l-cap); text-wrap: balance; }
+.pl-prompt b { color: var(--teal-deep); }
+.pl-ide-body { display: grid; grid-template-columns: minmax(0, 1fr); }
+.pl-edit { display: flex; flex-direction: column; min-width: 0; }
+/* the four files: tabs */
+.pl-tabs { display: flex; background: var(--ink-4); border-bottom: 1px solid var(--rule); }
+.pl-tabs button { flex: 1 1 0; display: flex; flex-direction: column; align-items: center; padding: .375rem .25rem; border: 0; background: none; color: var(--ink-soft);
+  font-size: var(--t-cap); line-height: 1.25; white-space: nowrap; cursor: pointer; transition: background var(--d1) ease-in-out, color var(--d1) ease-in-out; }
+.pl-tabs button + button { box-shadow: inset 1px 0 var(--rule); }
+.pl-tabs button:hover { background: var(--ink-8); color: var(--ink); }
+.pl-tabs button[aria-selected="true"] { background: var(--surface); color: var(--ink); font-weight: 700; box-shadow: inset 0 var(--w2) var(--teal-deep); }
+.pl-tabs button:focus-visible { outline-offset: -3px; }
+.pl-tabs button span { font-weight: 400; color: color-mix(in srgb, var(--teal-deep) 55%, var(--ink-soft)); }
+.pl-tabs button[aria-selected="true"] span { color: var(--teal-deep); }
+/* the files lie over one another, so the window is as tall as the longest; the selected one shows */
+.pl-files { flex: 1; display: grid; }
+.pl-file { grid-area: 1 / 1; visibility: hidden; }
+.pl-file.on { visibility: visible; }
+.pl-file:focus-visible { outline-offset: -3px; }
+.pl-code { margin: 0; padding-block: .75rem; overflow-x: auto; font-family: var(--mono); font-size: var(--t-cap); line-height: 1.5; white-space: pre; }
+.pl-code code { display: flex; flex-direction: column; font: inherit; }
+.pl-code .ln { padding-inline: .5rem; }
+.pl-code .flag { background: var(--fail-tint); }
+.pl-code .fix { background: color-mix(in srgb, var(--teal-tint) 60%, var(--surface)); }
+.pl-code b { font-weight: 400; }
+.pl-code .k { color: var(--haze-deep); }
+.pl-code .p { color: var(--teal-deep); }
+.pl-code .n { color: var(--coral-deep); }
+.pl-code .s { color: color-mix(in srgb, var(--coral-deep) 60%, var(--ink)); }
+.pl-code .c, .pl-log .c { color: var(--ink-soft); }
+
+.pl-fb { display: flex; flex-direction: column; border-top: 1px solid var(--rule); }
+.pl-fb-head { display: flex; align-items: center; gap: .5rem; padding: .375rem .75rem; background: color-mix(in srgb, var(--mint) 25%, var(--surface));
+  border-bottom: 1px solid color-mix(in srgb, var(--mint) 60%, var(--surface)); color: var(--teal-deep); font-size: var(--t-cap); line-height: var(--l-cap); font-weight: 700; }
+.pl-fb-head img { width: 1.25rem; height: 1.25rem; }
+.pl-term { flex: 1; display: flex; flex-direction: column; gap: .25rem; padding: .75rem .375rem;
+  background: color-mix(in srgb, var(--mint) 8%, var(--surface)); font-family: var(--mono); font-size: var(--t-cap); line-height: 1.5; white-space: pre; }
+.pl-term p { padding: 0 .125rem 0 calc(.125rem + 2ch); border-radius: 4px; text-indent: -2ch; }
+.pl-term .t-bad { background: var(--fail-tint); }
+.pl-term .t-good { background: color-mix(in srgb, var(--teal-tint) 60%, var(--surface)); font-weight: 700; }
+@container pl-phy (min-width: 46rem) {
+  /* the editor beside the feedback, with numbered lines */
+  .pl-ide-body { grid-template-columns: minmax(0, 1fr) 22.5rem; }
+  .pl-fb { border-top: 0; border-left: 1px solid var(--rule); }
+  .pl-code code { counter-reset: ln; }
+  .pl-code .ln { padding-left: 0; }
+  .pl-code .ln::before { counter-increment: ln; content: counter(ln); display: inline-block; width: 2.5ch; margin-right: 1.5ch; text-align: right; color: var(--ink-soft); }
+}
+
+/* ---- 3 verifiable environment ---- */
+.pl-shell { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); grid-template-areas: "top top top" "a arrow b"; align-items: center; gap: .5rem;
+  padding: .625rem .375rem; border-radius: var(--r1); background: var(--ink); color: var(--surface); }
+.pl-cmdline { grid-area: top; font-size: var(--t-cap); line-height: 1.5; white-space: pre; }
+.pl-vd-a { grid-area: a; justify-self: end; } .pl-shell .pl-vd-arrow { grid-area: arrow; } .pl-vd-b { grid-area: b; justify-self: start; }
+.pl-shell .pl-vd-arrow { stroke: color-mix(in srgb, var(--surface) 60%, transparent); }
+
+/* the check: the robot holding still, then the expert in the five sampled scenes */
+.pl-check { display: grid; grid-template-columns: minmax(0, 1fr); gap: .75rem; padding: .75rem; border-radius: var(--r2); background: color-mix(in srgb, var(--mint) 25%, var(--surface));
+  box-shadow: inset 0 0 0 var(--w1) var(--mint); }
+.pl-case { display: flex; flex-direction: column; align-items: center; gap: .5rem; }
+.pl-cond { align-self: flex-start; font-size: var(--t-cap); line-height: var(--l-cap); font-weight: 700; }
+.pl-still { position: relative; width: 100%; aspect-ratio: 700 / 417; border-radius: var(--r1); overflow: hidden; }
+.pl-still img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pl-seeds { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .375rem; }
+.pl-seeds img { width: 100%; height: auto; border-radius: 4px; }
+.pl-seeds-n { display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--teal-deep); font-size: var(--t-cap); line-height: 1.1; font-weight: 700; }
+.pl-seeds-n b { font-size: var(--t-h3); line-height: 1.1; }
+.pl-check > .pl-vd-arrow { justify-self: center; margin-block: .5rem; rotate: 90deg; }
+@container pl-phy (min-width: 36rem) {
+  /* side by side: the still picture takes the height of the five scenes */
+  .pl-check { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); padding: 1rem; }
+  .pl-still { flex: 1; aspect-ratio: auto; }
+  .pl-check > .pl-vd-arrow { align-self: center; margin: 0; rotate: none; }
+}
+
+/* ---- 4 agent learning ---- */
+.pl-chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .375rem; }
+.pl-chips li { display: grid; place-items: center; min-height: 2rem; padding-inline: .25rem; border-radius: var(--r-pill); background: var(--surface);
+  box-shadow: inset 0 0 0 var(--w1) var(--haze); font-size: var(--t-cap); line-height: 1; white-space: nowrap; }
+
+.pl-learn { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+.pl-log { display: flex; flex-direction: column; gap: .25rem; padding: .625rem .75rem; font-size: var(--t-cap); line-height: 1.5; white-space: pre; }
+.pl-log .t-cmd { color: var(--ink); }
+.pl-log .t-cmd > b { color: var(--haze-deep); font-weight: 400; }
+.pl-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; padding: 0 .75rem .75rem; }
+.pl-shot { position: relative; aspect-ratio: 923.1 / 648.4; border-radius: var(--r1); overflow: hidden; }
+.pl-shot img, .pl-shot svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pl-shot img { object-fit: cover; }
+.pl-shot .halo { fill: none; stroke: var(--surface); stroke-width: 25; opacity: .8; }
+.pl-shot .ring { fill: none; stroke: var(--fail); stroke-width: 12.6; }
+.pl-shot .head { fill: var(--teal-deep); }
+.pl-shot .mark { position: absolute; right: .375rem; bottom: .375rem; width: 1.25rem; height: 1.25rem; background-size: .75rem; box-shadow: 0 0 0 2px var(--surface); }
+
+.pl-lesson { display: flex; flex-direction: column; gap: .5rem; }
+.pl-lesson .note { display: block; font-size: var(--t-cap); line-height: var(--l-cap); }
+.pl-lesson .note b { display: flex; align-items: center; gap: .5rem; margin-bottom: .25rem; font-style: normal; white-space: nowrap; }
+.pl-lesson .note img { flex: none; width: 1.25rem; height: auto; }
+.pl-transfer { display: flex; align-items: center; justify-content: center; gap: .25rem; color: var(--coral-deep); font-size: var(--t-cap); line-height: var(--l-cap); font-style: italic; }
+.pl-transfer .pl-arrow { rotate: 90deg; stroke: var(--coral-deep); }
+.pl-real { aspect-ratio: 1100 / 400; }
+.pl-real .badge { font-size: var(--t-cap); line-height: var(--l-cap); }
+@container pl-phy (min-width: 46rem) {
+  /* the episode beside what it teaches; the photograph takes the height the episode leaves */
+  .pl-learn { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
+  .pl-real { flex: 1; aspect-ratio: auto; min-height: 7.5rem; }
+}
+
+/* ---- a digital card as wide as the text column: its pieces in one row ---- */
+@container pl-dig (min-width: 40rem) {
+  .pl-tasks { flex-direction: row; }
+  .pl-tasks li { justify-content: center; }
+  .pl-shell { grid-template-columns: minmax(0, 1fr) auto auto auto; grid-template-areas: "top a arrow b"; padding-inline: .75rem; }
+  .pl-chips { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* ---- text and digital counterpart on the left, the physical part on the right ---- */
+@media (min-width: 1200px) {
+  .pl-stage { grid-template-columns: 22rem minmax(0, 1fr); }
+}

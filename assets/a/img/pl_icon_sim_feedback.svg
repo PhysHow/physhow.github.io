@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="4.2 4.2 55.6 55.6" width="222.4" height="222.4">
+
+<path d="M10.25,21.86 A24,24 0 0 1 52.78,20.00" fill="none" stroke="#2F3B45" stroke-width="7" stroke-linecap="round"/><path d="M10.25,21.86 A24,24 0 0 1 52.78,20.00" fill="none" stroke="#82B6AB" stroke-width="4" stroke-linecap="round"/><polygon points="55.38,24.50 46.72,19.90 55.73,14.70" fill="#82B6AB" stroke="#2F3B45" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M53.75,42.14 A24,24 0 0 1 11.22,44.00" fill="none" stroke="#2F3B45" stroke-width="7" stroke-linecap="round"/><path d="M53.75,42.14 A24,24 0 0 1 11.22,44.00" fill="none" stroke="#82B6AB" stroke-width="4" stroke-linecap="round"/><polygon points="8.62,39.50 17.28,44.10 8.27,49.30" fill="#82B6AB" stroke="#2F3B45" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="17" y="21" width="30" height="22" rx="3.5" fill="#FFFFFF" stroke="#2F3B45" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="21" y1="38" x2="43" y2="38" stroke="#2F3B45" stroke-width="1" opacity="0.4"/>
+<line x1="21" y1="27" x2="43" y2="27" stroke="#C9785D" stroke-width="1" stroke-dasharray="2 1.6"/>
+<polyline points="21,36 25,33.5 28.5,35 32,28.5 35.5,31 39,25.5 43,29" fill="none" stroke="#4E8C80" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="39" cy="25.5" r="2" fill="#C9785D" stroke="#2F3B45" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

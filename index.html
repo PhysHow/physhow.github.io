@@ -8,6 +8,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icon/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon/favicon-192.png">
 <link rel="apple-touch-icon" href="assets/icon/apple-touch-icon.png">
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
 <link rel="stylesheet" href="src/css/tokens.css">
 <link rel="stylesheet" href="src/css/base.css">
 <link rel="stylesheet" href="src/css/story.css">
@@ -64,6 +65,211 @@
     <h2>Closed-loop environment synthesis</h2>
     <p class="lede">Written procedures specify high-level step order while leaving preconditions and contact mechanics unstated. We use a coding agent to compile each guide into an executable environment, revising it from simulation diagnostics until it passes a physical fail-to-pass check.</p>
   </header>
+
+  <div class="how-block">
+    <h3 class="sub">Pipeline overview</h3>
+    <figure class="pl-fig">
+      <ol class="pl" id="pipeline">
+        <li class="pl-stage rv">
+          <div class="pl-side">
+            <p class="pl-head"><span class="wnum">1</span>Task source</p>
+            <p class="pl-desc">Each task starts from an instruction manual. The manual gives the steps in order; the physical details each step depends on, outlined in coral, are left unstated.</p>
+            <div class="pl-dig">
+              <p class="pl-lab"><span class="pl-tag" data-row="d">Digital</span>Issues and requests</p>
+              <ul class="pl-ref pl-tasks">
+                <li><img loading="lazy" src="assets/a/img/pl_logo_github.svg" width="24" height="24" alt="">Fix separable.py in astropy</li>
+                <li><img loading="lazy" src="assets/a/img/pl_logo_calc.svg" width="32" height="32" alt="">Bar-chart column B in Calc</li>
+                <li><img loading="lazy" src="assets/a/img/pl_logo_blender.svg" width="181" height="148" alt="">Smooth the mesh in Blender</li>
+              </ul>
+            </div>
+          </div>
+          <div class="pl-phy">
+            <p class="pl-lab"><span class="pl-tag" data-row="p">Physical</span>Instruction manual</p>
+            <article class="guide-page pl-guide">
+              <p class="guide-kicker pl-kicker"><img loading="lazy" src="assets/a/img/pl_icon_guide.svg" width="50" height="58" alt="">Microscope manual</p>
+              <h4 class="guide-title">Mounting a Slide</h4>
+              <ol class="guide-steps pl-steps">
+                <li><span class="gpic"><img loading="lazy" src="assets/a/img/pl_step1.webp" width="692" height="519" alt="Hands lift a glass slide out of an open slide box"><b>1</b></span><span class="gtxt">Take a slide from the slide box.</span><span class="note idle">How to pinch thin glass?</span></li>
+                <li><span class="gpic"><img loading="lazy" src="assets/a/img/pl_step2.webp" width="692" height="519" alt="Hands lower the slide into a black slide frame"><b>2</b></span><span class="gtxt">Insert the slide into the frame.</span><span class="note idle">How far apart are the clips?</span></li>
+                <li><span class="gpic"><img loading="lazy" src="assets/a/img/pl_step3.webp" width="692" height="519" alt="Hands set the frame into the microscope stage"><b>3</b></span><span class="gtxt">Place the frame in the stage insert.</span><span class="note idle">How does the frame seat?</span></li>
+              </ol>
+            </article>
+          </div>
+        </li>
+
+        <li class="pl-stage rv">
+          <div class="pl-side">
+            <p class="pl-head"><span class="wnum">2</span>Environment construction</p>
+            <p class="pl-desc">A coding agent writes the environment as code: the scene (<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo separator="true">,</mo><mi mathvariant="script">S</mi></mrow><annotation encoding="application/x-tex">O, \mathcal{S}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathcal" style="margin-right:0.075em;">S</span></span></span></span>), the goal (<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo separator="true">,</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">G, C</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">G</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span></span></span>), the physics (<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Φ</mi></mrow><annotation encoding="application/x-tex">\Phi</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord">Φ</span></span></span></span>) and an expert solution (<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi></mrow><annotation encoding="application/x-tex">\sigma</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">σ</span></span></span></span>). Simulation feedback names what is wrong, and the agent revises the code.</p>
+            <div class="pl-dig">
+              <p class="pl-lab"><span class="pl-tag" data-row="d">Digital</span>Software that already runs</p>
+              <div class="pl-ref pl-apps">
+                <div class="pl-app"><p class="pl-bar"><span class="pl-dots"><i></i><i></i><i></i></span><span class="pl-title"><img loading="lazy" src="assets/a/img/pl_logo_github.svg" width="24" height="24" alt="">GitHub</span></p><img loading="lazy" src="assets/a/img/pl_app_github.webp" width="860" height="538" alt="The file list of the astropy repository on GitHub"></div>
+                <div class="pl-app"><p class="pl-bar"><span class="pl-dots"><i></i><i></i><i></i></span><span class="pl-title"><img loading="lazy" src="assets/a/img/pl_logo_calc.svg" width="32" height="32" alt="">Calc</span></p><img loading="lazy" src="assets/a/img/pl_app_calc.webp" width="860" height="520" alt="A spreadsheet with a line chart in LibreOffice Calc"></div>
+                <div class="pl-app"><p class="pl-bar"><span class="pl-dots"><i></i><i></i><i></i></span><span class="pl-title"><img loading="lazy" src="assets/a/img/pl_logo_blender.svg" width="181" height="148" alt="">Blender</span></p><img loading="lazy" src="assets/a/img/pl_app_blender.webp" width="860" height="484" alt="A monkey head mesh in Blender"></div>
+              </div>
+            </div>
+          </div>
+          <div class="pl-phy">
+            <p class="pl-lab"><span class="pl-tag" data-row="p">Physical</span>Agent-written environment</p>
+            <div class="pl-win pl-ide">
+              <p class="pl-bar"><span class="pl-dots"><i></i><i></i><i></i></span><span class="pl-title"><img loading="lazy" src="assets/a/img/pl_logo_claude_code.svg" width="100" height="100" alt=""><img loading="lazy" src="assets/a/img/pl_logo_openai_codex.svg" width="24" height="24" alt=""><b>Claude Code / Codex</b></span></p>
+              <p class="pl-prompt"><b>&gt;</b>Write a checkable environment from the manual.</p>
+              <div class="pl-ide-body">
+                <div class="pl-edit">
+                  <div class="pl-tabs" role="tablist" aria-label="Files of the environment">
+                  <button type="button" role="tab" id="pl-tab-scene" aria-controls="pl-file-scene" aria-selected="false" tabindex="-1">scene.py<span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo separator="true">,</mo><mi mathvariant="script">S</mi></mrow><annotation encoding="application/x-tex">O, \mathcal{S}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathcal" style="margin-right:0.075em;">S</span></span></span></span></span></button>
+                  <button type="button" role="tab" id="pl-tab-goal" aria-controls="pl-file-goal" aria-selected="true" tabindex="0">goal.py<span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo separator="true">,</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">G, C</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">G</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span></span></span></span></button>
+                  <button type="button" role="tab" id="pl-tab-physics" aria-controls="pl-file-physics" aria-selected="false" tabindex="-1">physics.py<span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Φ</mi></mrow><annotation encoding="application/x-tex">\Phi</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord">Φ</span></span></span></span></span></button>
+                  <button type="button" role="tab" id="pl-tab-solution" aria-controls="pl-file-solution" aria-selected="false" tabindex="-1">solution.py<span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi></mrow><annotation encoding="application/x-tex">\sigma</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">σ</span></span></span></span></span></button>
+                  </div>
+                  <div class="pl-files">
+                  <pre class="pl-code pl-file" id="pl-file-scene" role="tabpanel" aria-labelledby="pl-tab-scene" tabindex="0"><code><span class="ln"><span class="c"># O: sample_holder/program.py</span></span>
+<span class="ln fix">fa.site(frame, <span class="s">"slide_seat"</span>, ...)</span>
+<span class="ln"><span class="c"># S: scene.py</span></span>
+<span class="ln">SHIFT = (<span class="n">0.05</span>, <span class="n">0.05</span>)  <span class="c"># m</span></span>
+<span class="ln">YAW = math.radians(<span class="n">30.0</span>)</span>
+<span class="ln"><b class="k">def</b> <b class="p">draw</b>(rng, scene):</span>
+<span class="ln">  shift(holder, rng, SHIFT, YAW)</span>
+<span class="ln">  shift(stand, rng, SHIFT, YAW)</span>
+<span class="ln">  dx, dy, a = in_pocket(rng)</span>
+<span class="ln">  ...  <span class="c"># carriers: LEFT_TRAVEL</span></span></code></pre>
+                  <pre class="pl-code pl-file on" id="pl-file-goal" role="tabpanel" aria-labelledby="pl-tab-goal" tabindex="0"><code><span class="ln"><b class="k">def</b> <b class="p">loaded</b>(s):  <span class="c"># G</span></span>
+<span class="ln">  pos, quat = s.pose(<span class="s">"slide"</span>)</span>
+<span class="ln">  flat = ...  <span class="c"># within 0.5 deg</span></span>
+<span class="ln">  seat = s.site(<span class="s">"holder"</span>,</span>
+<span class="ln">                <span class="s">"slide_seat"</span>)</span>
+<span class="ln flag">  <b class="k">return</b> seat.contains(pos) \</span>
+<span class="ln">    <b class="k">and</b> bool(flat)</span>
+<span class="ln"><b class="k">def</b> <b class="p">unbroken</b>(s):  <span class="c"># C</span></span>
+<span class="ln">  f = s.robot_force(<span class="s">"slide"</span>)</span>
+<span class="ln">  n = ...  <span class="c"># the slide's normal</span></span>
+<span class="ln">  <b class="k">return</b> abs(f @ n) &lt;= SLIDE_BEND</span></code></pre>
+                  <pre class="pl-code pl-file" id="pl-file-physics" role="tabpanel" aria-labelledby="pl-tab-physics" tabindex="0"><code><span class="ln"><span class="c"># A broken slide falls to shards.</span></span>
+<span class="ln">SLIDE_BEND = <span class="n">20.0</span>  <span class="c"># N</span></span>
+<span class="ln"><b class="k">def</b> <b class="p">shatter</b>(world):</span>
+<span class="ln">  T = world.body_T(<span class="s">"slide"</span>)</span>
+<span class="ln">  <b class="k">for</b> name, (x, y, turn) <b class="k">in</b> \</span>
+<span class="ln">      zip(SHARDS, GRID):</span>
+<span class="ln">    ...  <span class="c"># flies out and up</span></span>
+<span class="ln">  world.set_bodies(states)</span>
+<span class="ln">RULES = {<span class="s">"(not (broken slide))"</span>:</span>
+<span class="ln">  (unbroken, ..., <b class="p">shatter</b>)}</span></code></pre>
+                  <pre class="pl-code pl-file" id="pl-file-solution" role="tabpanel" aria-labelledby="pl-tab-solution" tabindex="0"><code><span class="ln"><b class="k">def</b> <b class="p">solve</b>(robot, s, mark):</span>
+<span class="ln">  <span class="c"># left wall 1 mm off the slide</span></span>
+<span class="ln">  narrow(robot, s, mark)</span>
+<span class="ln">  g = pick_slide(robot, s, mark)</span>
+<span class="ln">  <span class="c"># onto both pocket floors</span></span>
+<span class="ln">  place_slide(robot, s, g, mark)</span>
+<span class="ln">  <span class="c"># left wall onto the slide</span></span>
+<span class="ln">  clamp(robot, s, mark)</span>
+<span class="ln">  mark(<span class="s">"home"</span>)</span>
+<span class="ln">  robot.go(np.array(ARM_Q))</span></code></pre>
+                  </div>
+                </div>
+                <div class="pl-fb">
+                  <p class="pl-fb-head"><img loading="lazy" src="assets/a/img/pl_icon_sim_feedback.svg" width="56" height="56" alt="">Simulation feedback</p>
+                  <div class="pl-term">
+                    <p class="t-cmd">$ physhow check load_slide</p>
+                    <p class="t-bad">✗ robot still: loaded at t=0<br>slide_seat site too tall</p>
+                    <p class="t-agent">● Update(scene.py)</p>
+                    <p class="t-del">- slide_seat: top at frame top</p>
+                    <p class="t-add">+ slide_seat: top at seat floor</p>
+                    <p class="t-good">✓ robot still: goal false</p>
+                    <p class="t-good">✓ expert: 5/5 scenes</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <li class="pl-stage rv">
+          <div class="pl-side">
+            <p class="pl-head"><span class="wnum">3</span>Verifiable environment</p>
+            <p class="pl-desc">The environment is accepted once it passes a physical fail-to-pass check: the goal stays unmet while the robot holds still, and the expert solution reaches it in all five sampled scenes.</p>
+            <div class="pl-dig">
+              <p class="pl-lab"><span class="pl-tag" data-row="d">Digital</span>Fail-to-pass test</p>
+              <div class="pl-ref">
+                <div class="pl-shell">
+                  <p class="pl-cmdline mono">$ pytest tests/test_separable.py</p>
+                  <span class="pl-vd pl-vd-a" data-state="fail"><span class="mark" data-state="fail"></span>Failed</span>
+                  <svg class="pl-arrow pl-vd-arrow" viewBox="0 0 48 16" aria-hidden="true"><path d="M2 8h42M36 2l8 6-8 6"/></svg>
+                  <span class="pl-vd pl-vd-b" data-state="pass"><span class="mark" data-state="pass"></span>Passed</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="pl-phy">
+            <p class="pl-lab"><span class="pl-tag" data-row="p">Physical</span>Physical fail-to-pass check</p>
+            <div class="pl-check">
+              <div class="pl-case">
+                <p class="pl-cond">Robot holds still</p>
+                <div class="pl-still"><img loading="lazy" src="assets/a/img/pl_still.webp" width="700" height="417" alt="The robot holds still beside the microscope, the slide box and the frame on the table"></div>
+                <span class="pl-vd" data-state="fail"><span class="mark" data-state="fail"></span>Goal unmet</span>
+              </div>
+              <svg class="pl-arrow pl-vd-arrow" viewBox="0 0 48 16" aria-hidden="true"><path d="M2 8h42M36 2l8 6-8 6"/></svg>
+              <div class="pl-case">
+                <p class="pl-cond">Expert solution</p>
+                <div class="pl-seeds">
+                  <img loading="lazy" src="assets/a/img/pl_seed1.webp" width="240" height="217" alt="The slide in its frame on the stage, sampled scene 1">
+                  <img loading="lazy" src="assets/a/img/pl_seed2.webp" width="240" height="217" alt="Sampled scene 2">
+                  <img loading="lazy" src="assets/a/img/pl_seed3.webp" width="240" height="217" alt="Sampled scene 3">
+                  <img loading="lazy" src="assets/a/img/pl_seed4.webp" width="240" height="217" alt="Sampled scene 4">
+                  <img loading="lazy" src="assets/a/img/pl_seed5.webp" width="240" height="217" alt="Sampled scene 5">
+                  <p class="pl-seeds-n"><b class="num">5</b>scenes</p>
+                </div>
+                <span class="pl-vd" data-state="pass"><span class="mark" data-state="pass"></span>Goal met 5/5</span>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <li class="pl-stage rv">
+          <div class="pl-side">
+            <p class="pl-head"><span class="wnum">4</span>Agent learning</p>
+            <p class="pl-desc">Agents practice in the verified environment and write down what the manual never said. That experience transfers to a real Franka robot.</p>
+            <div class="pl-dig">
+              <p class="pl-lab"><span class="pl-tag" data-row="d">Digital</span>10K+ checkable tasks</p>
+              <ul class="pl-ref pl-chips"><li>SWE-Gym</li><li>R2E-Gym</li><li>SWE-smith</li><li>OSWorld</li></ul>
+            </div>
+          </div>
+          <div class="pl-phy">
+            <p class="pl-lab"><span class="pl-tag" data-row="p">Physical</span>Practice, then transfer</p>
+            <div class="pl-learn">
+              <div class="pl-win pl-ep">
+                <p class="pl-bar"><span class="pl-dots"><i></i><i></i><i></i></span><span class="pl-title">episode · load_slide</span></p>
+                <div class="pl-log">
+                  <p class="t-cmd mono"><b>&gt;</b> move(targets={"z": 0.0062})</p>
+                  <p class="t-bad">✗ slide pressed onto a clip: cracked</p>
+                  <p class="t-cmd mono"><b>&gt;</b> move(targets={"x": 0.0385})</p>
+                  <p class="t-cmd mono c">  # push left clip out</p>
+                  <p class="t-good">✓ slide set down level</p>
+                </div>
+                <div class="pl-pair">
+                  <div class="pl-shot">
+                    <img loading="lazy" src="assets/a/img/pl_fail.webp" width="700" height="491" alt="The slide pressed onto a clip of the frame, cracked">
+                    <svg viewBox="0 0 923.1 648.4" preserveAspectRatio="none" aria-hidden="true"><circle class="halo" cx="387.5" cy="351.2" r="80"/><circle class="ring" cx="387.5" cy="351.2" r="80"/></svg>
+                    <span class="mark" data-state="fail"></span>
+                  </div>
+                  <div class="pl-shot">
+                    <img loading="lazy" src="assets/a/img/pl_ok.webp" width="700" height="491" alt="The slide set down level between the clips, pushed apart">
+                    <svg viewBox="0 0 923.1 648.4" preserveAspectRatio="none" aria-hidden="true"><path class="halo" d="M229.5 394.2 167.5 414.2M679.5 246.2 741.5 226.2"/><path class="head" d="M209 366.8 157.2 417.5 228.9 428.5ZM700 273.6 751.8 222.9 680.1 211.9Z"/></svg>
+                    <span class="mark" data-state="pass"></span>
+                  </div>
+                </div>
+              </div>
+              <div class="pl-lesson">
+                <p class="note"><b><img loading="lazy" src="assets/a/img/pl_icon_experience.svg" width="59" height="56" alt="">Learned: not in the manual</b>Push the clips wider than the slide before setting it down; never press glass into place.</p>
+                <p class="pl-transfer"><svg class="pl-arrow" viewBox="0 0 48 16" aria-hidden="true"><path d="M2 8h42M36 2l8 6-8 6"/></svg>transfer</p>
+                <div class="frame pl-real"><img loading="lazy" src="assets/a/img/pl_real.webp" width="1100" height="400" alt="The real Franka robot holds the slide frame above the table"><span class="badge tl">Real Franka</span></div>
+              </div>
+            </div>
+          </div>
+        </li>
+      </ol>
+    </figure>
+  </div>
 
   <div class="how-block">
     <h3 class="sub">Unstated physical mechanics</h3>
