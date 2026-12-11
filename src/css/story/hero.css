@@ -42,12 +42,13 @@
 
 /* the stage clip: its background is the page's paper, so it has no frame. A video layer scaled to a fractional size
    shows a dark seam along its edges; a paper band painted over the clip covers 3px on each side of every edge.
-   The stage takes its full height (the container's width at 1920:544) and gives up height, the picture held whole,
-   when the window is too short for the first screen. */
-.hero-stage { position: relative; flex: 0 1 auto; min-height: 0; height: calc((min(100vw, var(--container)) - 2 * var(--pad)) * 544 / 1920 + 6px);
-  padding: 3px; margin-bottom: calc(var(--gap-v) + .5rem); }
-.hero-stage::after { content: ""; position: absolute; inset: 0; border: 6px solid var(--paper); pointer-events: none; }
-.hero-stage video { display: block; width: 100%; height: 100%; object-fit: contain; background: var(--paper); }
+   The stage keeps the video's 1920:544 aspect ratio as it shrinks on a short window so the picture is never
+   pillarboxed away from that band. */
+.hero-stage { position: relative; align-self: center; flex: 0 1 auto; min-height: 0;
+  height: calc((min(100vw, var(--container)) - 2 * var(--pad)) * 544 / 1920); aspect-ratio: 1920 / 544; max-width: 100%;
+  margin-bottom: calc(var(--gap-v) + .5rem); }
+.hero-stage::after { content: ""; position: absolute; inset: -3px; border: 6px solid var(--paper); pointer-events: none; z-index: 1; }
+.hero-stage video { display: block; width: 100%; height: 100%; object-fit: cover; background: var(--paper); }
 
 .hero-nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); max-width: 54rem; margin: clamp(3rem, 2rem + 3vw, 4.5rem) auto 0; }
 .hero-nums { text-align: center; }
@@ -58,6 +59,7 @@
   .org-stanford { height: 1.25rem; }
   .org-jhu { height: 2.5rem; margin: -.25rem -.4rem; }
   .org-mit { height: 1.35rem; }
-  .hero-stage { margin-inline: calc(-1 * var(--pad)); }
+  .hero-stage { width: calc(100% + 2 * var(--pad)); max-width: none; height: auto; margin-inline: calc(-1 * var(--pad)); }
+  .hero-stage::after { inset: -3px 0; }
   .hero-nums dt { font-size: var(--t-h3); line-height: var(--l-h3); }
 }
