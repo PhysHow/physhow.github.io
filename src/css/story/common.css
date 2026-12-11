@@ -1,0 +1,9 @@
+/* Pieces several story sections share. */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* the film's guide page: "How to", the title, a rule, numbered steps with their pictures */
+.guide-page { background: var(--surface); border-radius: var(--r2); box-shadow: var(--shadow); padding: 1.5rem; }
+.guide-kicker { font-size: var(--t-cap); line-height: var(--l-cap); color: var(--ink-soft); }
+.guide-title { margin-top: .25rem; font-size: var(--t-h3); line-height: var(--l-h3); font-weight: 700;
+  padding-bottom: 1rem; border-bottom: var(--w1) solid var(--rule); margin-bottom: 1rem; }
+.guide-steps { display: flex; flex-direction: column; gap: .5rem; }

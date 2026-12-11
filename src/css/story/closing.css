@@ -1,0 +1,13 @@
+/* faq, the acknowledgements, cite, then the footer. */
+.faq .drop > summary { font-weight: 700; }
+.faq .drop p { text-wrap: pretty; }
+.faq .drop:last-of-type { border-bottom: var(--w1) solid var(--rule); }
+.bib { position: relative; }
+.bib code { font: inherit; }
+.bib pre { padding-right: 5.5rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.bib-copy { position: absolute; right: .75rem; top: .75rem; }
+.foot { margin-top: var(--sec); padding-block: 1.5rem 2.5rem; }
+.foot::before { content: ""; display: block; margin-bottom: 1.5rem; border-top: var(--w1) solid var(--rule); }
+.ack { text-wrap: pretty; }
+.ack a { text-decoration-thickness: 1px; text-underline-offset: .2em; transition: color var(--d1) ease-in-out; }
+.ack a:hover { color: var(--ink-soft); }

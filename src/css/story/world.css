@@ -1,0 +1,72 @@
+/* The first Method module: the six parts the agent writes, as buttons beside one view of the bench, each part a layer
+   on that view. Positions on the picture are pixels of the 1120 × 630 render (--x, --y). */
+.world-parts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .375rem; margin-top: 1.25rem; }
+.wpart { display: flex; align-items: center; gap: .5rem; width: 100%; min-height: 2.5rem; padding: .25rem .75rem .25rem .5rem; border: 0; border-radius: var(--r1);
+  background: var(--ink-4); text-align: left; font-size: var(--t-cap); line-height: var(--l-cap); cursor: pointer;
+  transition: background var(--d1) ease-in-out, color var(--d1) ease-in-out; }
+.wpart:hover { background: var(--ink-8); }
+.wpart[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.wnum { flex: none; display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--ink-8);
+  font-size: var(--t-label); font-variant-numeric: tabular-nums; transition: background var(--d1) ease-in-out; }
+.wpart[aria-pressed="true"] .wnum { background: color-mix(in srgb, var(--paper) 22%, transparent); }
+
+.world-desc { margin-top: 1.25rem; }
+.world-desc > p { display: none; text-wrap: pretty; }
+.world-desc > p.on { display: block; }
+.world-names { display: block; margin-top: .5rem; font-size: var(--t-cap); line-height: var(--l-cap); color: var(--ink-soft); }
+
+/* every layer: it enters when its part is shown, its pieces one after another */
+.world [data-layer] { opacity: 0; transition: opacity var(--d2) ease-in-out; }
+.world [data-layer].on { opacity: 1; transition-delay: calc(var(--i, 0) * var(--d2)); }
+
+/* the picture: the illustration, the render through one mask per object, the whole render, the sampled layouts, the run */
+.world-frame { background: var(--surface); }
+.world .w-obj { mask-size: 100% 100%; mask-repeat: no-repeat; }
+.world .w-obj.on { transition-delay: calc(var(--i) * var(--d1)); }
+.w-run:not(.on) { pointer-events: none; }
+.w-whole { opacity: 0; transition: opacity var(--d2) ease-in-out; }
+.w-whole.on { opacity: 1; }
+.w-seed { opacity: 0; transition: opacity var(--d2) ease-in-out var(--d2); }
+.w-seed.on { opacity: 1; z-index: 1; transition-delay: 0s; }
+.w-rules, .w-leads, .w-labels, .w-deg, .world-frame > .badge { z-index: 2; }
+
+.w-rules, .w-leads { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.w-col, .w-fan { fill: color-mix(in srgb, var(--coral) 40%, transparent); stroke: var(--coral); stroke-width: var(--w1); vector-effect: non-scaling-stroke; }
+.w-col { stroke-dasharray: 6 6; }
+.w-axis { fill: none; stroke: var(--surface); stroke-width: var(--w1); stroke-dasharray: 6 6; vector-effect: non-scaling-stroke; }
+.w-deg { position: absolute; left: calc(var(--x) / 1120 * 100%); top: calc(var(--y) / 630 * 100%); color: var(--surface);
+  font-size: var(--t-cap); line-height: var(--l-cap); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+.w-leads path { fill: none; stroke: var(--surface); stroke-width: var(--w2); vector-effect: non-scaling-stroke;
+  stroke-dasharray: var(--len, 0); stroke-dashoffset: var(--len, 0); transition: stroke-dashoffset var(--d2) var(--ease-move); }
+.w-leads circle { fill: var(--surface); opacity: 0; transition: opacity var(--d1) ease-in-out; }
+.w-leads g.on path { stroke-dashoffset: 0; transition-delay: calc(var(--i) * var(--d2) + var(--d2)); }
+.w-leads g.on circle { opacity: 1; transition-delay: calc(var(--i) * var(--d2) + var(--d2) + var(--d1)); }
+
+.w-labels { position: absolute; inset: 0; pointer-events: none; }
+.w-label { position: absolute; left: calc(var(--x) / 1120 * 100%); top: calc(var(--y) / 630 * 100%); white-space: nowrap; transform: translateY(16px);
+  transition: opacity var(--d2) ease-in-out, transform var(--d2) var(--ease-out); }
+.w-label.w-r { left: auto; right: calc((1120 - var(--x)) / 1120 * 100%); }
+.world .w-label.on { transform: none; }
+.w-notes { position: absolute; left: 2.1%; top: 3.8%; display: flex; flex-direction: column; align-items: flex-start; gap: .5rem; }
+.w-notes .note { white-space: nowrap; transform: translateX(-16px); transition: opacity var(--d2) ease-in-out, transform var(--d2) var(--ease-out); }
+.world .w-notes .note.on { transform: none; }
+
+/* on a narrow screen the labels and notes of the shown part are listed under the picture */
+.world-flow { display: flex; flex-wrap: wrap; align-items: flex-start; gap: .5rem; margin-top: .75rem; }
+.world-flow:not(:has(.on)) { display: none; }
+.world-flow > :not(.on) { display: none; }
+@media (min-width: 768px) { .world-flow { display: none; } }
+@media (max-width: 767px) { .w-labels, .w-leads { display: none; } }
+
+/* with reduced motion the sampled layouts show at once as a 2 × 2 mosaic, and the run shows native controls along the
+   bottom, so its speed badge moves to the top */
+@media (prefers-reduced-motion: reduce) {
+  .world-frame > .w-seed { inset: auto; width: 50%; height: 50%; }
+  .w-seed[data-q="0"] { left: 0; top: 0; }
+  .w-seed[data-q="1"] { left: 50%; top: 0; }
+  .w-seed[data-q="2"] { left: 0; top: 50%; }
+  .w-seed[data-q="3"] { left: 50%; top: 50%; }
+  .w-layout { display: none; }
+  .world-frame > .badge:not(.tl) { bottom: auto; top: .75rem; }
+}

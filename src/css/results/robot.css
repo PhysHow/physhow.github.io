@@ -1,0 +1,74 @@
+/* On a real robot */
+.task-seg { margin-bottom: 2rem; }
+
+/* ---- four conditions on one clock ---- */
+.race-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
+@media (min-width: 768px) { .race-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.race-cell { display: flex; flex-direction: column; gap: .5rem; }
+.race-cell .tile { cursor: default; }
+.race-stat { opacity: 0; transform: translateY(16px); transition: opacity var(--d2) ease-in-out, transform var(--d2) var(--ease-out); }
+.race-stat.shown { opacity: 1; transform: none; }
+.race-v { font-size: var(--t-h3); line-height: var(--l-h3); font-weight: 700; font-variant-numeric: tabular-nums lining-nums; }
+.race-stat.fail .race-v { color: var(--fail); }
+.race-stat.pass .race-v { color: var(--teal-deep); }
+.race-bar { margin-top: 1rem; }
+.race-chart { display: flex; flex-direction: column; gap: .5rem; margin-top: 2rem; }
+.race-rows { display: flex; flex-direction: column; gap: .375rem; }
+.race-row { display: grid; grid-template-columns: minmax(0, 12rem) minmax(0, 1fr); align-items: center; column-gap: 1.5rem; }
+.race-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.race-track { position: relative; height: 1.5rem; margin-right: 3.5rem; }
+.race-fill { position: absolute; left: 0; top: .125rem; bottom: .125rem; width: calc(var(--w) * 100%); border-radius: 0 4px 4px 0; transform-origin: 0 50%;
+  transform: scaleX(var(--p, 0)); background: var(--teal-deep); }
+.race-fill.fail { background: var(--fail); }
+.race-fill.human { background: var(--ink-soft); }
+.race-end { position: absolute; left: calc(var(--x) * 100%); top: 0; padding-left: .5rem; font-size: var(--t-label); line-height: 1.5rem; font-weight: 700; white-space: nowrap;
+  opacity: 0; transition: opacity var(--d2) ease-in-out; }
+.race-end.fail { color: var(--fail); }
+.race-end.shown { opacity: 1; }
+.race-axis .race-ticks { position: relative; height: 1.25rem; margin-right: 3.5rem; border-top: 1px solid var(--rule); }
+.race-ticks span { position: absolute; left: calc(var(--x) * 100%); top: .25rem; transform: translateX(-50%); font-size: var(--t-label); line-height: var(--l-label); color: var(--ink-soft); white-space: nowrap; }
+.race-ticks span:first-child { transform: none; }
+.race-cap { margin-top: 1rem; }
+@media (max-width: 959px) {
+  .race-row { grid-template-columns: minmax(0, 1fr); }
+  .race-axis > span:first-child { display: none; }
+}
+
+/* ---- replay with notes; coaching with bubbles ---- */
+.replay-notes .note { width: 100%; }
+.bubble { display: flex; flex-direction: column; gap: .375rem; transition: opacity var(--d2) ease-in-out; cursor: pointer; }
+.bubble.idle { opacity: .35; }
+.bubble .say { position: relative; align-self: flex-start; padding: .75rem 1.25rem; border-radius: var(--r2); background: var(--surface); box-shadow: var(--shadow); }
+.bubble .say::after { content: ""; position: absolute; left: 1.5rem; bottom: -.625rem; border: .625rem solid transparent; border-top-color: var(--surface); border-bottom: 0; border-left: 0; }
+
+/* ---- simulation beside the real robot: a row name column, then one column per step ---- */
+.s2r-grid { display: grid; grid-template-columns: 2rem repeat(4, minmax(0, 1fr)); grid-template-rows: auto auto auto; gap: .75rem var(--gap); }
+.s2r-row { grid-column: 1; display: flex; align-items: center; justify-content: center; border-radius: var(--r1); color: var(--surface);
+  writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; }
+.s2r-row.sim { grid-row: 2; background: var(--ink-soft); }
+.s2r-row.real { grid-row: 3; background: var(--ink); }
+.grid-col { grid-column: var(--c); grid-row: 1 / 4; display: grid; grid-template-rows: subgrid; cursor: pointer; }
+.grid-step b { margin-right: .25rem; }
+.grid-cell { aspect-ratio: 396 / 296; }
+.grid-col .grid-cell { box-shadow: 0 0 0 0 var(--ink); transition: box-shadow var(--d1) ease-in-out; }
+.grid-col.on .grid-cell { box-shadow: 0 0 0 var(--w2) var(--ink); }
+.s2r-mhead { display: none; }
+@media (max-width: 767px) {
+  .s2r-grid { display: flex; flex-direction: column; gap: 1rem; }
+  .s2r-row { display: none; }
+  .s2r-mhead { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; color: var(--ink-soft); }
+  .grid-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto; gap: .375rem .5rem; }
+  .grid-step { grid-column: 1 / 3; }
+}
+
+/* ---- microscope ---- */
+.ms-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap); }
+@media (min-width: 768px) { .ms-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.ms-pane { display: flex; flex-direction: column; gap: .5rem; }
+.ms-frame { aspect-ratio: 832 / 384; }
+.ms-res { position: absolute; left: .75rem; top: 2.75rem; padding: .125rem .625rem; border-radius: var(--r1); color: var(--surface);
+  font-size: var(--t-label); line-height: var(--l-label); opacity: 0; transition: opacity var(--d2) ease-in-out; }
+.ms-res.pass { background: var(--teal-deep); }
+.ms-res.fail { background: var(--fail); }
+.ms-res.shown { opacity: 1; }
+.ms-bar { margin-top: 1rem; }

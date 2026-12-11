@@ -1,0 +1,42 @@
+/* Frontier models as robot policies */
+.mod-side { display: flex; flex-direction: column; gap: 2rem; }
+.mod-main { display: flex; flex-direction: column; gap: 1.25rem; }
+.mod-legend { display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; font-size: var(--t-cap); line-height: var(--l-cap); }
+.mod-key { display: inline-flex; align-items: center; gap: .5rem; }
+.mod-key .mod-dot { position: static; transform: none; }
+
+/* the chart: a name column and a track per model; positions are fractions --x of the track, moved by transform */
+.mod-chart { position: relative; display: flex; flex-direction: column; }
+.mod-row { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); align-items: center; column-gap: 1.5rem; min-height: 3.25rem; overflow-x: clip; }
+.mod-name { display: flex; align-items: center; gap: .625rem; font-size: var(--t-cap); line-height: var(--l-cap); }
+.mod-name img { width: 1.25rem; height: 1.25rem; flex: none; object-fit: contain; }
+.mod-track { position: relative; height: 3.25rem; margin-right: 1.5rem;
+  background: repeating-linear-gradient(to right, var(--rule) 0 1px, transparent 1px 20%) left / calc(100% + 1px) 100% no-repeat; }
+.mod-link { position: absolute; left: 0; top: 50%; width: 100%; height: var(--w2); margin-top: calc(var(--w2) / -2); background: var(--rule); transform-origin: 0 50%;
+  transform: translateX(calc(var(--x, 0) * 100%)) scaleX(var(--w, 0)); transition: transform var(--d3) var(--ease-move); }
+.mod-pos { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; pointer-events: none;
+  transform: translateX(calc(var(--x, 0) * 100%)); transition: transform var(--d3) var(--ease-move), opacity var(--d2) ease-in-out; }
+.mod-pos.off { opacity: 0; }
+.mod-dot { position: absolute; left: 0; top: 50%; width: 1rem; height: 1rem; border-radius: 50%; transform: translate(-50%, -50%); pointer-events: auto; cursor: default;
+  background: var(--ink); transition: background var(--d1) ease-in-out, box-shadow var(--d1) ease-in-out; }
+.mod-dot[data-kind="prog"] { background: var(--surface); box-shadow: inset 0 0 0 var(--w2) var(--ink); }
+.mod-dot[data-kind="succ"], .mod-dot[data-kind="a"] { background: var(--ink); }
+.mod-dot[data-kind="b"] { background: var(--ink-soft); }
+.mod-dot[data-kind="c"] { background: var(--surface); box-shadow: inset 0 0 0 var(--w2) var(--ink-soft); }
+.mod-val { position: absolute; top: 50%; font-size: var(--t-label); line-height: var(--l-label); color: var(--ink-soft); white-space: nowrap; transform: translateY(-50%);
+  transition: opacity var(--d2) ease-in-out; }
+.mod-val[data-side="right"] { left: .875rem; }
+.mod-val[data-side="left"] { right: calc(100% + .875rem); }
+.mod-chart:not([data-g="overall"]) .mod-val { opacity: 0; }
+.mod-axis { min-height: 2rem; }
+.mod-ticks { position: relative; height: 1.5rem; margin-right: 1.5rem; }
+.mod-ticks span { position: absolute; left: calc(var(--x) * 100%); top: 0; transform: translateX(-50%); font-size: var(--t-label); line-height: var(--l-label);
+  color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+@media (max-width: 959px) {
+  .mod-row { grid-template-columns: minmax(0, 1fr); }
+  .mod-name { padding-top: .5rem; }
+  .mod-track { height: 2.25rem; }
+  .mod-row { min-height: 0; }
+  .mod-axis > div:first-child { display: none; }
+}
+@media (max-width: 959px) { .mod-side { flex-direction: row; flex-wrap: wrap; column-gap: 2.5rem; row-gap: 1rem; } }

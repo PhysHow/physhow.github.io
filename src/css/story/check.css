@@ -1,0 +1,59 @@
+/* The second Method module: the 2 × 2 analogy of the physical fail-to-pass check, then the five sampled scenes with
+   the fifth scene's reading, revision and acceptance. */
+
+/* the analogy: a row name, then the cell before and the cell after */
+.ftp { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+.ftp-row { grid-column: 1 / -1; font-weight: 700; }
+.ftp-row + .ftp-cell { grid-column: 1; }
+@media (min-width: 600px) {
+  .ftp { grid-template-columns: 6rem repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .ftp-row { grid-column: 1; align-self: center; }
+  .ftp-row + .ftp-cell { grid-column: 2; }
+}
+.ftp-cell { display: grid; align-content: start; gap: .5rem; padding: .75rem; border-radius: var(--r2); background: var(--surface); }
+@media (min-width: 1200px) {
+  .ftp-cell { grid-template-columns: 8.5rem minmax(0, 1fr); align-items: center; column-gap: 1rem; row-gap: .75rem; }
+  .ftp-res { grid-column: 1 / -1; }
+}
+.ftp-vis { aspect-ratio: 16 / 9; border-radius: var(--r1); overflow: hidden; background: var(--ink-4); }
+.ftp-vis img { width: 100%; height: 100%; object-fit: cover; }
+.ftp-code { display: flex; flex-direction: column; justify-content: space-between; padding: 10% 12%; }
+.ftp-code i { display: block; height: 12%; border-radius: var(--r-pill); background: var(--rule); }
+.ftp-code i:nth-child(1) { width: 55%; }
+.ftp-code i:nth-child(2) { width: 80%; }
+.ftp-code i:nth-child(3) { width: 90%; }
+.ftp-code i:nth-child(4) { width: 70%; }
+.ftp-code i:nth-child(5) { width: 40%; }
+.ftp-code[data-fix="before"] i:nth-child(3) { background: color-mix(in srgb, var(--fail) 55%, transparent); }
+.ftp-code[data-fix="after"] i:nth-child(3) { background: color-mix(in srgb, var(--teal-deep) 70%, transparent); }
+.ftp-cond { color: var(--ink-soft); font-size: var(--t-cap); line-height: var(--l-cap); }
+.ftp-res { display: flex; align-items: flex-start; gap: .5rem; font-size: var(--t-cap); line-height: var(--l-cap); }
+
+/* the five sampled scenes */
+.scenes-side .seg { margin-top: 1.25rem; }
+.scenes-log { display: flex; flex-direction: column; gap: 1rem; margin-top: 1.5rem; }
+.scenes-log > li { display: flex; align-items: flex-start; gap: .75rem; opacity: 0; transform: translateY(16px);
+  transition: opacity var(--d2) ease-in-out, transform var(--d2) var(--ease-out); }
+.scenes-log > li.on { opacity: 1; transform: none; }
+.scenes-reading { display: flex; flex-direction: column; align-items: flex-start; gap: .375rem; }
+.scenes-icon { flex: none; width: 1.5rem; height: 1.5rem; fill: none; stroke: var(--ink); stroke-width: var(--w1); stroke-linecap: round; stroke-linejoin: round; }
+.scenes-accept b { color: var(--teal-deep); }
+
+.scenes-five { background: var(--ink); }
+.scenes-five video, .scenes-five .badge[data-run] { opacity: 0; transition: opacity var(--d2) ease-in-out; }
+.scenes-five video.on, .scenes-five .badge[data-run].on { opacity: 1; }
+.scenes-five video:not(.on) { pointer-events: none; }
+.scenes-wall { margin-top: var(--gap); }
+.scenes-wall .tile { cursor: default; }
+.scenes-main > .cap { margin-top: .75rem; }
+
+/* on a narrow screen the reading, the revision and the acceptance come after the pictures */
+@media (max-width: 959px) {
+  .scenes-side, .scenes-main { display: contents; }
+  .scenes-log { order: 1; }
+  .scenes-side .seg, .scenes-log, .scenes-wall, .scenes-main > .cap { margin-top: 0; }
+}
+/* with reduced motion the runs show native controls along the bottom, so the speed badges move to the top */
+@media (prefers-reduced-motion: reduce) {
+  .scenes-five > .badge:not(.tl) { bottom: auto; top: .75rem; }
+}

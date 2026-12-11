@@ -1,0 +1,57 @@
+@font-face { font-family: "Biolinum"; src: url("../../assets/fonts/LinBiolinum_R.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Biolinum"; src: url("../../assets/fonts/LinBiolinum_RB.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Biolinum"; src: url("../../assets/fonts/LinBiolinum_RI.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "LibertineMono"; src: url("../../assets/fonts/LinLibertine_M.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+
+:root {
+  color-scheme: light;
+
+  /* colour: the film's palette (PhysHow-demo-v2/web/css/tokens.css) */
+  --paper: #FAF6EC;
+  --surface: #FFFFFF;
+  --ink: #272521;
+  --ink-soft: #77746E;
+  --rule: #D0CCC4;
+  --ink-8: color-mix(in srgb, var(--ink) 8%, transparent);
+  --ink-4: color-mix(in srgb, var(--ink) 4%, transparent);
+  --coral: #E7AF98; --coral-tint: #F4DBD1; --coral-deep: #A35F42; --coral-vivid: #D8704A;
+  --teal: #82B6AB;  --teal-tint: #C7DED9;  --teal-deep: #317C6F;
+  --haze: #ACBFD0;  --haze-tint: #DAE2EA;  --haze-deep: #5C7489;
+  --apricot: #F2D2B7; --cream: #F3E6CE; --mint: #B2D0BF;
+  --fail: #AC3031; --fail-tint: #F1D6D4;
+  /* the eight domains of the task map (the film's S7 palette) */
+  --d-home: #447DA4; --d-food: #ED9A4A; --d-computers: #38B8B6; --d-cars: #CF6660;
+  --d-hobbies: #DD72A9; --d-sports: #B3BD48; --d-arts: #9470C8; --d-garden: #64AD58;
+
+  /* type */
+  --font: "Biolinum", "Optima", "Candara", sans-serif;
+  --mono: "LibertineMono", ui-monospace, "SF Mono", Consolas, monospace;
+  --t-label: .875rem;   --l-label: 1.25rem;    /* names on tile bars, column names, axis ticks */
+  --t-cap: 1rem;        --l-cap: 1.5rem;       /* captions, tags, legends, speed badges */
+  --t-body: 1.1875rem;  --l-body: 1.75rem;     /* running text, guide steps, notes */
+  --t-lead: clamp(1.25rem, 1.1rem + .6vw, 1.5rem);      --l-lead: 1.4;
+  --t-h3: clamp(1.5rem, 1.3rem + .8vw, 1.875rem);       --l-h3: 1.25;
+  --t-h2: clamp(1.875rem, 1.5rem + 1.2vw, 2.5rem);     --l-h2: 1.15;
+  --t-statement: clamp(2rem, 1.3rem + 2.8vw, 3.5rem);   --l-statement: 1.2;
+  --t-num: clamp(2.75rem, 1.8rem + 3.6vw, 4.75rem);     --l-num: 1.1;
+  --t-display: clamp(3.5rem, 1.6rem + 8vw, 7rem);       --l-display: 1.05;
+
+  /* layout: twelve columns; the film's page layout is 4 columns of guide beside 8 columns of picture */
+  --container: 76rem;
+  --pad: 1.25rem;
+  --gap: 1rem;
+  --sec: clamp(3.5rem, 2.5rem + 4vw, 6rem);      /* space between sections */
+
+  /* shape */
+  --r1: 8px; --r2: 16px; --r-pill: 999px;
+  --w1: 1.5px; --w2: 3px;
+  --shadow: 0 8px 24px rgba(39, 37, 33, 0.12);
+
+  /* motion: the film's 6, 12, 18 and 30 frames */
+  --d1: 200ms; --d2: 400ms; --d3: 600ms; --d4: 1000ms;
+  --stagger: 100ms;
+  --ease-out: cubic-bezier(.2, .8, .2, 1);         /* things appearing, arriving */
+  --ease-move: cubic-bezier(.45, .05, .55, .95);   /* things moving or resizing */
+}
+@media (min-width: 768px) { :root { --pad: 2rem; --gap: 1.5rem; } }
+@media (min-width: 1200px) { :root { --gap: 2rem; } }

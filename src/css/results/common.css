@@ -1,0 +1,37 @@
+/* Shared by the sections studio, models, practice and robot. */
+
+/* a domain's colour dot: data-d on it or an ancestor names the domain */
+.dom { display: inline-block; flex: none; width: .75rem; height: .75rem; border-radius: 50%; background: var(--dc); }
+[data-d="home"] { --dc: var(--d-home); } [data-d="food"] { --dc: var(--d-food); }
+[data-d="computers"] { --dc: var(--d-computers); } [data-d="cars"] { --dc: var(--d-cars); }
+[data-d="hobbies"] { --dc: var(--d-hobbies); } [data-d="sports"] { --dc: var(--d-sports); }
+[data-d="arts"] { --dc: var(--d-arts); } [data-d="garden"] { --dc: var(--d-garden); }
+
+/* the three blocks of the results section (a .sub title, a sentence, one main picture), closer together than sections */
+.rblk { scroll-margin-top: 1rem; }
+.rblk + .rblk { margin-top: calc(var(--sec) * .6); }
+.rblk-head { display: flex; flex-direction: column; gap: .5rem; margin-bottom: 2rem; }
+.rblk-head p { color: var(--ink-soft); }
+/* a part inside a block, below its main picture */
+.blk + .blk { margin-top: calc(var(--sec) * .4); }
+/* one line that names what a part shows: a bold name, then a sentence */
+.blk-note { margin-bottom: 1.25rem; color: var(--ink-soft); }
+.blk-note b { color: var(--ink); }
+.res-end { margin-top: calc(var(--sec) * .6); text-align: center; }   /* the closing line, set like the lede of the page head */
+.stack { display: flex; flex-direction: column; gap: 1.5rem; }
+.stat .bignum + .cap { margin-top: .25rem; }
+
+/* the play bar of a shared clock: play button, scrubber, time */
+.clockbar { display: flex; align-items: center; gap: .75rem; min-height: 2.75rem; }
+.clockbar .play { flex: none; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; padding: 0; border: 0; border-radius: 50%;
+  background: var(--ink); color: var(--paper); cursor: pointer; }
+.clockbar .play svg { width: .875rem; height: .875rem; fill: currentColor; }
+.clockbar input[type="range"] { flex: 1; min-width: 0; margin: 0; accent-color: var(--ink); cursor: pointer; }
+.clockbar .time { flex: none; min-width: 3.5rem; text-align: right; font-size: var(--t-label); line-height: var(--l-label); color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+
+/* a hover label over a chart or map */
+.tip { position: absolute; z-index: 2; left: 0; top: 0; padding: .25rem .625rem; border-radius: var(--r1); background: var(--ink); color: var(--surface);
+  font-size: var(--t-label); line-height: var(--l-label); white-space: nowrap; pointer-events: none; transform: translate(-50%, calc(-100% - .625rem)); }
+
+/* a video picture of any aspect: the frame of base.css with the clip's own aspect */
+.frame.free { aspect-ratio: var(--ar); }

@@ -1,0 +1,63 @@
+/* top: the first screen holds the S1 ring stage, the wordmark, the subtitle, the authors, the institutions and the
+   links, centred in the window's height, so the lead and the numbers start below the fold. */
+.hero { padding-top: 0; }
+.hero-first { display: flex; flex-direction: column; justify-content: center; height: 100svh; min-height: 40rem;
+  padding-block: clamp(1rem, 3vh, 2.5rem); }
+/* the vertical gaps of the first screen shrink with a short window */
+.hero-first { --gap-v: clamp(.75rem, 2.4vh, 1.75rem); }
+/* a phone: the first screen grows with its content */
+@media (max-width: 640px) { .hero-first { height: auto; min-height: 100svh; } }
+.lockup { display: flex; flex-direction: column; align-items: center; text-align: center; }
+
+/* the film's wordmark: "Phys" in bold ink, "How" white on a coral block; one baseline */
+.wordmark { display: flex; align-items: center; justify-content: center; gap: .08em; font-size: min(var(--t-display), 13vh); line-height: 1; font-weight: 700; letter-spacing: -.01em; }
+.wm-how { padding: .06em .14em .1em .12em; border-radius: var(--r2); background: var(--coral-vivid); color: var(--surface); }
+.tagline { margin-top: var(--gap-v); font-size: clamp(1.625rem, 1.3rem + 1.3vw, 2.375rem); line-height: 1.2; text-wrap: balance; }
+
+.authors { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 1.375rem; row-gap: .375rem; margin-top: var(--gap-v); max-width: 60rem;
+  font-size: 1.25rem; line-height: 1.75rem; }
+.authors span { white-space: nowrap; }
+.authors sup, .equal sup { font-size: .68em; line-height: 0; margin-left: .1em; font-variant-numeric: lining-nums; }
+.authors .first, .equal { color: var(--coral-deep); }
+/* every name is underlined; a name with a homepage is a link */
+.authors a, .authors .name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; transition: color var(--d1) ease-in-out; }
+.authors a:hover { color: var(--ink-soft); }
+.authors .first a:hover { color: var(--coral); }
+.equal { margin-top: .375rem; }
+
+/* the three institutions, each with the number the authors' superscripts refer to; optically equal on one centre line
+   (the film's logos row); jhu.svg carries empty margins */
+.orgs { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 1.25rem 2.25rem; margin-top: var(--gap-v); }
+.org { display: inline-flex; align-items: center; }
+.orgnum { align-self: flex-start; margin-right: .25rem; font-size: var(--t-label); line-height: 1; }
+.orgs img { display: block; }
+.org-stanford { height: 2.125rem; }
+.org-jhu { height: 4.25rem; margin: -.375rem -.75rem; }
+.org-mit { height: 2.3rem; }
+
+.hero-links { display: flex; flex-wrap: wrap; justify-content: center; gap: .625rem; margin-top: calc(var(--gap-v) + .25rem); }
+.hero-links .soon { font-size: var(--t-label); }
+.hero-links svg { flex: none; }
+.hero-lede { margin: clamp(1.5rem, 1rem + 2vw, 3rem) auto 0; text-align: center; }
+
+/* the stage clip: its background is the page's paper, so it has no frame. A video layer scaled to a fractional size
+   shows a dark seam along its edges; a paper band painted over the clip covers 3px on each side of every edge.
+   The stage takes its full height (the container's width at 1920:544) and gives up height, the picture held whole,
+   when the window is too short for the first screen. */
+.hero-stage { position: relative; flex: 0 1 auto; min-height: 0; height: calc((min(100vw, var(--container)) - 2 * var(--pad)) * 544 / 1920 + 6px);
+  padding: 3px; margin-bottom: calc(var(--gap-v) + .5rem); }
+.hero-stage::after { content: ""; position: absolute; inset: 0; border: 6px solid var(--paper); pointer-events: none; }
+.hero-stage video { display: block; width: 100%; height: 100%; object-fit: contain; background: var(--paper); }
+
+.hero-nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); max-width: 54rem; margin: clamp(3rem, 2rem + 3vw, 4.5rem) auto 0; }
+.hero-nums { text-align: center; }
+.hero-nums dt { font-size: var(--t-h2); line-height: var(--l-h2); font-weight: 700; font-variant-numeric: tabular-nums lining-nums; }
+.hero-nums dd { margin-top: .25rem; }
+@media (max-width: 479px) {
+  .orgs { gap: .75rem 1.25rem; }
+  .org-stanford { height: 1.25rem; }
+  .org-jhu { height: 2.5rem; margin: -.25rem -.4rem; }
+  .org-mit { height: 1.35rem; }
+  .hero-stage { margin-inline: calc(-1 * var(--pad)); }
+  .hero-nums dt { font-size: var(--t-h3); line-height: var(--l-h3); }
+}

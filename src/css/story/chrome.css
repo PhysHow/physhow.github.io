@@ -1,0 +1,25 @@
+/* The section rail down the left edge: a hairline with one dot per section. The part already read fills in ink, the
+   dot of the section on screen is larger. Names show while the rail is hovered or focused. It needs the margin left
+   of the 80rem container, so it shows only where that margin exists. */
+.pnav { display: none; }
+@media (min-width: 1360px) {
+  .pnav { position: fixed; z-index: 30; left: 1.25rem; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column;
+    --row: 2rem; --dot: 7px; }
+}
+.pnav-track { position: absolute; left: calc(var(--dot) / 2 - 1px); top: calc(var(--row) / 2); bottom: calc(var(--row) / 2);
+  width: 2px; border-radius: 1px; background: var(--rule); }
+.pnav-fill { position: absolute; left: 0; top: 0; width: 100%; height: 0; border-radius: 1px; background: var(--ink); }
+.pnav a { position: relative; display: flex; align-items: center; gap: .75rem; height: var(--row); text-decoration: none; color: var(--ink-soft); }
+.pnav b { position: relative; flex: none; width: var(--dot); height: var(--dot); border-radius: 50%; background: var(--paper);
+  box-shadow: inset 0 0 0 var(--w1) var(--rule);
+  transition: transform var(--d1) var(--ease-move), background var(--d1) ease-in-out, box-shadow var(--d1) ease-in-out; }
+.pnav a.read b { background: var(--ink); box-shadow: none; }
+.pnav a.on b { background: var(--ink); box-shadow: none; transform: scale(1.6); }
+.pnav a span { font-size: var(--t-label); line-height: var(--l-label); white-space: nowrap; padding: .125rem .5rem; border-radius: var(--r1);
+  background: var(--paper); opacity: 0; transform: translateX(-4px); pointer-events: none;
+  transition: opacity var(--d1) ease-in-out, transform var(--d1) var(--ease-out), color var(--d1) ease-in-out; }
+.pnav:hover a span, .pnav:focus-within a span { opacity: 1; transform: none; pointer-events: auto; }
+.pnav a.on span, .pnav a:hover span { color: var(--ink); }
+.pnav a:hover b { transform: scale(1.6); }
+.pnav a:focus-visible { outline: none; }
+.pnav a:focus-visible span { outline: var(--w1) solid var(--ink); }

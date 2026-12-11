@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PhysHow: Grounding Procedural Knowledge into Physical Experience</title>
+<meta name="description" content="We present PhysHow, an agentic system that compiles written how-to guides into verified simulation environments where robots practice and acquire physical experience.">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icon/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon/favicon-192.png">
+<link rel="apple-touch-icon" href="assets/icon/apple-touch-icon.png">
+<link rel="stylesheet" href="src/css/tokens.css">
+<link rel="stylesheet" href="src/css/base.css">
+<link rel="stylesheet" href="src/css/story.css">
+<link rel="stylesheet" href="src/css/results.css">
+</head>
+<body>
+<main>
+<section class="container sec hero" id="top">
+  <div class="hero-first">
+    <div class="hero-stage">
+      <video data-autoplay loop muted playsinline preload="metadata" poster="media/a/stage.jpg" src="media/a/stage.mp4"
+        aria-label="Three rooms on a ring stage: a garden, a laboratory and a workshop, where robots carry out written guides"></video>
+    </div>
+
+    <header class="lockup">
+      <h1 class="wordmark"><span class="wm-phys">Phys</span><span class="wm-how">How</span></h1>
+      <p class="tagline">Grounding Procedural Knowledge into Physical Experience</p>
+      <p class="authors">
+        <span class="first"><a href="https://beckschen.github.io/">Jieneng Chen</a><sup>1∗</sup></span>
+        <span class="first"><a href="https://ruihong04.github.io/">Ruihong Shen</a><sup>2∗</sup></span>
+        <span class="first"><span class="name">Chengxin Qian</span><sup>2∗</sup></span>
+        <span><span class="name">Evans Han</span><sup>1</sup></span>
+        <span><span class="name">Haowen Zhou</span><sup>1</sup></span>
+        <span><span class="name">Sean Wu</span><sup>1</sup></span>
+        <span><a href="https://cocosci.mit.edu/josh-tenenbaum/">Joshua B. Tenenbaum</a><sup>3</sup></span>
+        <span><a href="https://zhanpenghe.github.io/">Zhanpeng He</a><sup>1</sup></span>
+        <span><a href="https://profiles.stanford.edu/james-zou">James Zou</a><sup>1</sup></span>
+        <span><a href="https://jiajunwu.com/">Jiajun Wu</a><sup>1</sup></span>
+      </p>
+      <p class="equal cap"><sup>∗</sup>Equal contribution.</p>
+      <p class="orgs">
+        <span class="org"><sup class="orgnum">1</sup><img class="org-stanford" src="assets/logos/stanford.svg" alt="Stanford University"></span>
+        <span class="org"><sup class="orgnum">2</sup><img class="org-jhu" src="assets/logos/jhu.svg" alt="Johns Hopkins University"></span>
+        <span class="org"><sup class="orgnum">3</sup><img class="org-mit" src="assets/logos/mit.svg" alt="MIT"></span>
+      </p>
+      <p class="hero-links">
+        <a class="btn" href="https://arxiv.org/abs/2612.17324"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" stroke-linejoin="round"/><path d="M14 3v5h5M9 13h6M9 17h4" stroke-linecap="round"/></svg>Paper</a>
+        <span class="btn" aria-disabled="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.9 1.2 1.9 1.2 1.1 1.9 2.9 1.4 3.6 1.1.1-.8.4-1.4.8-1.7-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.7-2.8 5.7-5.5 6 .4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>Code<span class="soon">Coming soon</span></span>
+        <a class="btn" href="#cite"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 5v14M10 8h9M10 12h9M10 16h5" stroke-linecap="round"/></svg>Citation</a>
+      </p>
+    </header>
+  </div>
+
+  <p class="lede hero-lede">Over 200,000 online guides tell a person to rinse a test tube, while omitting that water enters only beneath an open spout or spills when the tube tilts. We present <b>PhysHow</b>, an agentic system that compiles written guides into verifiable simulation environments where robots practice and acquire <b>physical experience</b>.</p>
+
+  <dl class="hero-nums">
+    <div class="rv" style="--i:0"><dt>200,000+</dt><dd class="cap">how-to guides</dd></div>
+    <div class="rv" style="--i:1"><dt>500</dt><dd class="cap">verified environments</dd></div>
+    <div class="rv" style="--i:2"><dt>8</dt><dd class="cap">domains</dd></div>
+  </dl>
+</section>
+<section class="container sec" id="how">
+  <header class="part">
+    <h2>Closed-loop environment synthesis</h2>
+    <p class="lede">Written procedures specify high-level step order while leaving preconditions and contact mechanics unstated. We use a coding agent to compile each guide into an executable environment, revising it from simulation diagnostics until it passes a physical fail-to-pass check.</p>
+  </header>
+
+  <div class="how-block">
+    <h3 class="sub">Unstated physical mechanics</h3>
+    <div class="split tube" id="tube">
+      <article class="guide-page" aria-label="How to rinse a test tube">
+        <p class="guide-kicker">How to</p>
+        <h4 class="guide-title">Rinse a Test Tube</h4>
+        <ol class="guide-steps">
+          <li><button class="gstep" type="button" data-at="0"><span class="gpic"><img loading="lazy" src="assets/a/img/guide_step1.jpg" alt=""><b>1</b></span><span class="gtxt">Turn on the tap.</span><span class="mark"></span></button></li>
+          <li><button class="gstep" type="button" data-at="60"><span class="gpic"><img loading="lazy" src="assets/a/img/guide_step2.jpg" alt=""><b>2</b></span><span class="gtxt">Fill the tube with water.</span><span class="mark"></span></button></li>
+          <li><button class="gstep" type="button" data-at="156"><span class="gpic"><img loading="lazy" src="assets/a/img/guide_step3.jpg" alt=""><b>3</b></span><span class="gtxt">Empty it into the sink.</span><span class="mark"></span></button></li>
+          <li><button class="gstep" type="button" data-at="810"><span class="gpic"><img loading="lazy" src="assets/a/img/guide_step4.jpg" alt=""><b>4</b></span><span class="gtxt">Stand it in the rack.</span><span class="mark"></span></button></li>
+          <li><button class="gstep" type="button" data-at="973"><span class="gpic"><img loading="lazy" src="assets/a/img/guide_step5.jpg" alt=""><b>5</b></span><span class="gtxt">Turn off the tap.</span><span class="mark"></span></button></li>
+        </ol>
+        <p class="cap guide-foot">The first try at step 3 spills, so the simulator is rewound to before that step and the run carries on to the last step. Select a step to jump to it.</p>
+      </article>
+
+      <div class="tube-main">
+        <div class="frame tube-frame">
+          <video muted playsinline loop preload="metadata" data-poster="media/a/tube_s4.jpg" data-src="media/a/tube_s4.mp4"
+            aria-label="A robot holds a test tube beside the faucet's stream, then under it, then carries the filled tube over the worktop and tilts it, and the water spills. The simulator is rewound to the tube under the stream; the robot fills it to the brim, empties it into the sink, stands it in the rack and turns the tap off"></video>
+          <svg class="tube-leads" viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-hidden="true">
+            <g data-lead="1"><path/><circle r="7"/></g>
+            <g data-lead="2"><path/><circle r="7"/></g>
+          </svg>
+          <div class="tube-notes tube-notes-over">
+            <p class="note" data-note="1">Water enters only beneath the spout.</p>
+            <p class="note" data-note="2">A filled tube spills when tilted.</p>
+          </div>
+          <span class="badge tl tube-rewind" hidden>Rewound to before step 3</span>
+        </div>
+        <div class="scrub">
+          <button class="btn btn-small scrub-play" type="button">Pause</button>
+          <input class="scrub-range" type="range" min="0" max="1170" step="1" value="0" list="tube-ticks" aria-label="Time in the recorded run">
+          <datalist id="tube-ticks"><option value="393" label="Rewind"></option></datalist>
+          <span class="cap num scrub-time">0.0 s</span>
+        </div>
+        <div class="tube-read">
+          <dl class="readout">
+            <div><dt class="cap">Tilt from upright</dt><dd class="num" data-read="tilt">0.0°</dd></div>
+            <div><dt class="cap">Water in the tube</dt><dd class="num" data-read="tube">0.0 ml</dd></div>
+            <div><dt class="cap">Water on the worktop</dt><dd class="num" data-read="worktop">0.0 ml</dd></div>
+          </dl>
+          <p class="tube-checks"><span class="pred" data-state="off" data-check="filled">filled</span><span class="safe" data-state="held" data-check="dry">bench stays dry</span><span class="pred" data-state="off" data-check="rinsed">rinsed tube_3</span><span class="pred" data-state="off" data-check="in_hole">in_hole tube_3 rack</span><span class="pred" data-state="off" data-check="tap_closed">tap_closed faucet</span></p>
+        </div>
+        <div class="tube-notes tube-notes-flow">
+          <p class="note" data-note="1">Water enters only beneath the spout.</p>
+          <p class="note" data-note="2">A filled tube spills when tilted.</p>
+        </div>
+        <p class="cap">Tilt, water and the checks are read from the recorded episodes, frame by frame. <span class="mono">filled</span> means the tube holds the demonstration's 15 ml; the other three checks are the environment's own goal predicates. After the spill the simulator restores its state from the moment the tube reached 15 ml. The second try fills the tube to the brim, since water up to two thirds leaves residue near the mouth and the tube would not count as rinsed.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="how-block" id="how-env">
+    <h3 class="sub">Synthesis and verification</h3>
+
+    <div class="split world" id="world">
+      <div class="world-side">
+        <h4 class="mod-title">Environment formulation</h4>
+        <p class="mod-text">From a written guide, our synthesis agent specifies six components shown on the same view of the bench.</p>
+        <ol class="world-parts">
+          <li><button class="wpart" type="button" data-part="objects" aria-pressed="true"><span class="wnum">1</span>Objects</button></li>
+          <li><button class="wpart" type="button" data-part="sampler" aria-pressed="false"><span class="wnum">2</span>Scene sampler</button></li>
+          <li><button class="wpart" type="button" data-part="goals" aria-pressed="false"><span class="wnum">3</span>Goal predicates</button></li>
+          <li><button class="wpart" type="button" data-part="safety" aria-pressed="false"><span class="wnum">4</span>Safety constraints</button></li>
+          <li><button class="wpart" type="button" data-part="rules" aria-pressed="false"><span class="wnum">5</span>Transition rules</button></li>
+          <li><button class="wpart" type="button" data-part="expert" aria-pressed="false"><span class="wnum">6</span>Expert solution</button></li>
+        </ol>
+        <div class="world-desc" aria-live="polite">
+          <p class="on" data-layer="objects">The objects the task needs, each a body the simulator moves by contact and dynamics.<span class="world-names mono">bench sink faucet tray rack tube_1 tube_2 tube_3 tube_4</span></p>
+          <p data-layer="sampler">A sampler places the objects anew for every run, so the environment is checked in layouts it was not written for.</p>
+          <p data-layer="goals">Functions of the simulated state that say when the task is done: all four tubes rinsed, two standing in the rack's holes and two hung on its pegs, and the tap closed.</p>
+          <p data-layer="safety">What must hold for the whole run: a used tube soils the clean rack it touches, so a tube may touch the rack only once it is rinsed. There is one such constraint for each tube.</p>
+          <p data-layer="rules">Effects that rigid contact alone does not produce. Water falls straight down from the spout, and a tube takes the stream only within 30° of upright; a tilted tube keeps only the water below its brim, and the rest lands on whatever is beneath.</p>
+          <p data-layer="expert">A closed-loop policy that solves the task from the sampled start: here it fills a tube under the stream, empties it into the sink and stands it in the rack.</p>
+        </div>
+      </div>
+
+      <div class="world-main">
+        <div class="frame world-frame">
+          <img loading="lazy" class="w-toon" src="assets/a/img/s5_toon.jpg" alt="The lab bench: a sink with a gooseneck faucet, a tray of used test tubes, a wooden rack and a robot arm">
+          <img loading="lazy" class="w-obj" data-layer="objects" src="assets/a/img/s5_photo.jpg" alt="" style="--i:0;mask-image:url(assets/a/img/s5_mask_faucet.png)">
+          <img loading="lazy" class="w-obj" data-layer="objects" src="assets/a/img/s5_photo.jpg" alt="" style="--i:1;mask-image:url(assets/a/img/s5_mask_sink.png)">
+          <img loading="lazy" class="w-obj" data-layer="objects" src="assets/a/img/s5_photo.jpg" alt="" style="--i:2;mask-image:url(assets/a/img/s5_mask_tray.png)">
+          <img loading="lazy" class="w-obj" data-layer="objects" src="assets/a/img/s5_photo.jpg" alt="" style="--i:3;mask-image:url(assets/a/img/s5_mask_rack.png)">
+          <img loading="lazy" class="w-obj" data-layer="objects" src="assets/a/img/s5_photo.jpg" alt="" style="--i:4;mask-image:url(assets/a/img/s5_mask_robot.png)">
+          <img loading="lazy" class="w-whole" src="assets/a/img/s5_photo.jpg" alt="">
+          <img loading="lazy" class="w-seed" data-q="0" src="assets/a/img/s5_seed1.jpg" alt="">
+          <img loading="lazy" class="w-seed" data-q="1" src="assets/a/img/s5_seed2.jpg" alt="">
+          <img loading="lazy" class="w-seed" data-q="2" src="assets/a/img/s5_seed3.jpg" alt="">
+          <img loading="lazy" class="w-seed" data-q="3" src="assets/a/img/s5_seed4.jpg" alt="">
+          <video class="w-run" data-layer="expert" muted playsinline loop preload="metadata" data-poster="media/a/s5_expert.jpg" data-src="media/a/s5_expert.mp4"
+            aria-label="The expert opens the tap, fills a test tube under the stream, empties it into the sink and stands it in the rack"></video>
+          <svg class="w-rules" viewBox="0 0 1120 630" aria-hidden="true">
+            <rect class="w-col" data-layer="rules" style="--i:2" x="633" y="68" width="32" height="323" rx="8"/>
+            <g class="w-wedge" data-layer="rules" style="--i:4" transform="translate(385 548)"><path class="w-fan" d="M0 0L-80 -138.6A160 160 0 0 1 80 -138.6Z"/><path class="w-axis" d="M0 0V-176"/></g>
+          </svg>
+          <span class="w-deg" data-layer="rules" style="--i:4;--x:481;--y:352">30°</span>
+          <svg class="w-leads" aria-hidden="true"></svg>
+          <div class="w-labels">
+            <span class="pred w-label w-r" data-layer="goals" data-state="off" data-to="863 200" style="--i:0;--x:1090;--y:96">rinsed tube_1</span>
+            <span class="pred w-label" data-layer="goals" data-state="off" data-to="190 340" style="--i:1;--x:40;--y:214">in_hole tube_1 rack</span>
+            <span class="pred w-label" data-layer="goals" data-state="off" data-to="215 402" style="--i:2;--x:40;--y:520">on_peg tube_3 rack</span>
+            <span class="pred w-label w-r" data-layer="goals" data-state="off" data-to="716 318" style="--i:3;--x:1100;--y:410">tap_closed faucet</span>
+            <span class="safe w-label" data-layer="safety" data-state="held" data-to="230 470" style="--i:0;--x:40;--y:540">never touches tube_1 rack while soiled tube_1</span>
+            <span class="w-notes">
+              <span class="note" data-layer="rules" style="--i:0">Water enters only beneath the spout.</span>
+              <span class="note" data-layer="rules" style="--i:1">A filled tube spills when tilted.</span>
+            </span>
+          </div>
+          <span class="badge tl w-layout" data-layer="sampler">Layout <span class="num">1</span> of 4</span>
+          <span class="badge" data-layer="expert">6×</span>
+        </div>
+        <div class="world-flow">
+          <span class="pred" data-layer="goals" data-state="off">rinsed tube_1</span>
+          <span class="pred" data-layer="goals" data-state="off">in_hole tube_1 rack</span>
+          <span class="pred" data-layer="goals" data-state="off">on_peg tube_3 rack</span>
+          <span class="pred" data-layer="goals" data-state="off">tap_closed faucet</span>
+          <span class="safe" data-layer="safety" data-state="held">never touches tube_1 rack while soiled tube_1</span>
+          <span class="note" data-layer="rules">Water enters only beneath the spout.</span>
+          <span class="note" data-layer="rules">A filled tube spills when tilted.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="split ftp-split">
+      <div>
+        <h4 class="mod-title">Physical fail-to-pass criterion</h4>
+        <p class="mod-text">Software benchmarks validate candidate tasks by requiring tests to fail before a reference fix and pass afterward. We enforce the physical analogue: the goal must remain unmet when the robot holds still, and a closed-loop expert must satisfy it across all sampled scenes.</p>
+      </div>
+      <div class="ftp" id="ftp">
+        <p class="ftp-row">Software</p>
+        <div class="ftp-cell">
+          <div class="ftp-vis ftp-code" data-fix="before" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <p class="ftp-cond">Before the fix</p>
+          <p class="ftp-res"><span class="mark" data-to="fail"></span>the test fails</p>
+        </div>
+        <div class="ftp-cell">
+          <div class="ftp-vis ftp-code" data-fix="after" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <p class="ftp-cond">After the fix</p>
+          <p class="ftp-res"><span class="mark" data-to="pass"></span>the test passes</p>
+        </div>
+        <p class="ftp-row">Physical</p>
+        <div class="ftp-cell">
+          <div class="ftp-vis"><img loading="lazy" src="assets/a/img/s6_rest.jpg" alt="The four used tubes still in their tray, the robot at rest"></div>
+          <p class="ftp-cond">The robot stays still</p>
+          <p class="ftp-res"><span class="mark" data-to="fail"></span>the goal is not reached</p>
+        </div>
+        <div class="ftp-cell">
+          <div class="ftp-vis"><img loading="lazy" src="assets/a/img/s6_done.jpg" alt="The tubes in the rack, two upright and two hung upside down, the tray empty"></div>
+          <p class="ftp-cond">The expert acts</p>
+          <p class="ftp-res"><span class="mark" data-to="pass"></span>the goal is reached in every sampled scene</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="split scenes" id="scenes">
+      <div class="scenes-side">
+        <p class="mod-text">We test each environment across five independently sampled scenes. Here the initial draft passes on four draws, while in the fifth the expert tips the filled tube during transport and spills water onto the worktop.</p>
+        <div class="seg" role="group" aria-label="The run in sampled scene 5">
+          <button type="button" data-run="fail" aria-pressed="true">First draft</button>
+          <button type="button" data-run="pass" aria-pressed="false">After revision</button>
+        </div>
+        <ol class="scenes-log">
+          <li data-step="reading"><span class="mark"></span><span class="scenes-reading"><span class="pred" data-state="off">rinsed tube_3</span><span class="cap num">22.98 ml reached the worktop · limit 0.5 ml</span></span></li>
+          <li data-step="revise"><svg class="scenes-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.8-6.1M20 4v5h-5"/></svg><span>Structured diagnostics guide revision of the environment and expert.</span></li>
+          <li data-step="accept" class="scenes-accept"><span class="mark"></span><b>Certified across all 5 scenes</b></li>
+        </ol>
+      </div>
+      <div class="scenes-main">
+        <div class="frame scenes-five">
+          <video class="on" data-run="fail" muted playsinline preload="metadata" data-poster="media/a/s6_seed3_fail.jpg" data-src="media/a/s6_seed3_fail.mp4"
+            aria-label="Sampled scene 5, first draft: the robot carries the filled tube toward the rack, the tube tips and its water pours onto the worktop"></video>
+          <video data-run="pass" muted playsinline preload="metadata" data-poster="media/a/s6_seed3_pass.jpg" data-src="media/a/s6_seed3_pass.mp4"
+            aria-label="Sampled scene 5, after revision: the robot fills the tube and carries it upright"></video>
+          <span class="badge tl">Sampled scene 5</span>
+          <span class="badge on" data-run="fail">4×</span>
+          <span class="badge" data-run="pass">6×</span>
+        </div>
+        <div class="wall scenes-wall">
+          <div class="tile">
+            <div class="tile-bar"><span>Sampled scene 1</span><span class="mark"></span></div>
+            <div class="tile-media"><video muted playsinline preload="metadata" data-poster="media/a/s6_seed0.jpg" data-src="media/a/s6_seed0.mp4" aria-label="Sampled scene 1: the expert's run"></video></div>
+          </div>
+          <div class="tile">
+            <div class="tile-bar"><span>Sampled scene 2</span><span class="mark"></span></div>
+            <div class="tile-media"><video muted playsinline preload="metadata" data-poster="media/a/s6_seed1.jpg" data-src="media/a/s6_seed1.mp4" aria-label="Sampled scene 2: the expert's run"></video></div>
+          </div>
+          <div class="tile">
+            <div class="tile-bar"><span>Sampled scene 3</span><span class="mark"></span></div>
+            <div class="tile-media"><video muted playsinline preload="metadata" data-poster="media/a/s6_seed2.jpg" data-src="media/a/s6_seed2.mp4" aria-label="Sampled scene 3: the expert's run"></video></div>
+          </div>
+          <div class="tile">
+            <div class="tile-bar"><span>Sampled scene 4</span><span class="mark"></span></div>
+            <div class="tile-media"><video muted playsinline preload="metadata" data-poster="media/a/s6_seed4.jpg" data-src="media/a/s6_seed4.mp4" aria-label="Sampled scene 4: the expert's run"></video></div>
+          </div>
+        </div>
+        <p class="cap">The runs play at 6× speed, the fifth scene's draft at about 4× from the moment its tube fills.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="how-block">
+    <h3 class="sub">Design principles</h3>
+    <ul class="ideas">
+      <li class="rv" style="--i:0"><b>Physical fail-to-pass verification.</b> An environment is accepted only if the goal stays unmet while the robot holds still and the closed-loop expert reaches it across five independently sampled scenes.</li>
+      <li class="rv" style="--i:1"><b>Execution-guided debugging.</b> When a check fails, our harness returns motion and contact traces, measured predicate values, and failure-frame renders to guide revision of the environment or expert.</li>
+      <li class="rv" style="--i:2"><b>Read-only simulator interface.</b> We lock the MuJoCo solver, robot controller, and evaluator behind a read-only state interface so all state changes arise from physical contact and dynamics.</li>
+    </ul>
+  </div>
+</section>
+<section class="container sec" id="studio">
+  <header class="part">
+    <h2 class="rv">PhysHow-Studio</h2>
+    <p class="lede rv">Applying PhysHow to step-by-step articles from wikiHow yields <b>500 manipulation environments</b> across eight everyday domains, each paired with programmatic checks and a closed-loop expert.</p>
+  </header>
+
+  <div class="seg studio-tabs rv" role="tablist" aria-label="View">
+    <button type="button" role="tab" id="studio-tab-map" aria-controls="studio-map" aria-selected="true">Map</button>
+    <button type="button" role="tab" id="studio-tab-envs" aria-controls="studio-envs" aria-selected="false">Environments</button>
+  </div>
+
+  <div class="studio-panel split" id="studio-map" role="tabpanel" aria-labelledby="studio-tab-map">
+    <div class="map-side">
+      <div class="map-stats">
+        <div class="stat"><p class="bignum map-count">500</p><p class="cap">verified environments</p></div>
+        <div class="stat"><p class="bignum">8</p><p class="cap">domains of everyday life</p></div>
+      </div>
+      <div class="map-legend" role="group" aria-label="Domains">
+        <button type="button" class="leg" data-d="home" aria-pressed="true"><span class="dom"></span><span class="leg-name">Home</span><span class="leg-n num">69</span></button>
+        <button type="button" class="leg" data-d="food" aria-pressed="true"><span class="dom"></span><span class="leg-name">Food and Entertaining</span><span class="leg-n num">66</span></button>
+        <button type="button" class="leg" data-d="computers" aria-pressed="true"><span class="dom"></span><span class="leg-name">Computers and Electronics</span><span class="leg-n num">65</span></button>
+        <button type="button" class="leg" data-d="cars" aria-pressed="true"><span class="dom"></span><span class="leg-name">Cars &amp; Other Vehicles</span><span class="leg-n num">65</span></button>
+        <button type="button" class="leg" data-d="hobbies" aria-pressed="true"><span class="dom"></span><span class="leg-name">Hobbies and Crafts</span><span class="leg-n num">65</span></button>
+        <button type="button" class="leg" data-d="sports" aria-pressed="true"><span class="dom"></span><span class="leg-name">Sports and Fitness</span><span class="leg-n num">65</span></button>
+        <button type="button" class="leg" data-d="arts" aria-pressed="true"><span class="dom"></span><span class="leg-name">Arts and Entertainment</span><span class="leg-n num">64</span></button>
+        <button type="button" class="leg" data-d="garden" aria-pressed="true"><span class="dom"></span><span class="leg-name">Garden</span><span class="leg-n num">41</span></button>
+      </div>
+      <p class="cap">Each point is a task, placed by the meaning of its text. Pale points are wikiHow guides; grey points are the tasks of LIBERO, Meta-World, RoboTwin 2.0, RoboCasa365 and BEHAVIOR-1K, which cluster around household and kitchen work. Rings mark the 20 environments you can open.</p>
+    </div>
+    <div class="map-frame">
+      <canvas aria-label="Task map of the 500 PhysHow environments"></canvas>
+      <div class="tip" hidden></div>
+    </div>
+  </div>
+
+  <div class="studio-panel" id="studio-envs" role="tabpanel" aria-labelledby="studio-tab-envs" hidden>
+    <div class="env-browse">
+      <div class="seg env-filter" role="group" aria-label="Domain"></div>
+      <div class="wall env-wall"></div>
+      <p class="cap env-note">Hover over an environment to play three seconds of its expert solution, rendered realistically. Click it to open the recorded episodes.</p>
+    </div>
+
+    <div class="stage" hidden>
+      <button type="button" class="btn btn-small stage-back">All environments</button>
+      <div class="stage-name">
+        <p class="stage-domline"><span class="dom stage-dom"></span><span class="stage-domain"></span></p>
+        <h3 class="sub stage-title"></h3>
+        <a class="stage-guide cap" target="_blank" rel="noopener"></a>
+      </div>
+      <div class="stage-main">
+        <div class="frame free stage-frame">
+          <video muted playsinline preload="metadata"></video>
+          <span class="badge tl">Recorded in PhysHow-Studio</span>
+          <span class="badge">3× speed</span>
+        </div>
+        <div class="stage-bar"></div>
+        <div class="ptl"></div>
+        <p class="cap">The recording shows the scene from above and from the wrist side. Each row is a goal predicate of the environment's <span class="mono">task.pddl</span>; a teal bar marks the time it holds, and the predicate ticks while the playhead is inside it. Safety constraints follow below the goals; a red bar would mark the time one is broken. Click a bar to jump to the moment it becomes true.</p>
+      </div>
+      <div class="stage-rest">
+        <p class="stage-instr"></p>
+        <div class="stage-group">
+          <p class="label soft">Objects</p>
+          <p class="stage-objects"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="container sec" id="results">
+  <header class="part">
+    <h2 class="rv">Evaluation and transfer</h2>
+    <p class="lede rv">We benchmark frontier models on PhysHow-Studio, study how simulation practice improves agentic policies on unseen tasks, and evaluate transfer to a real Franka robot.</p>
+  </header>
+
+  <div class="rblk" id="models">
+    <div class="rblk-head">
+      <h3 class="sub rv">Benchmarking agentic policies</h3>
+      <p class="rv">We evaluate six frontier multimodal models as agentic policies from camera images, joint readings, and language instructions. Across all models, subgoal progress substantially exceeds full-task completion.</p>
+    </div>
+
+    <div class="split">
+      <div class="mod-side">
+        <div class="stat rv"><p class="bignum">48.8%</p><p class="cap">best subgoal progress</p></div>
+        <div class="stat rv" style="--i: 1"><p class="bignum">28.9%</p><p class="cap">best full-task success</p></div>
+      </div>
+      <div class="mod-main rv">
+        <div class="seg mod-groups" role="group" aria-label="Grouping">
+          <button type="button" aria-pressed="true" data-g="overall">Overall</button>
+          <button type="button" aria-pressed="false" data-g="interaction">By interaction type</button>
+          <button type="button" aria-pressed="false" data-g="predicates">By number of goal predicates</button>
+        </div>
+        <div class="mod-legend"></div>
+        <div class="mod-chart"><div class="tip" hidden></div></div>
+        <p class="cap mod-cap"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="rblk" id="practice">
+    <div class="rblk-head">
+      <h3 class="sub rv">Transfer of action experience</h3>
+      <p class="rv">During simulation practice, a policy reviews failed rollouts to propose operational notes and retains only entries verified on new scenes, forming a frozen library for unseen tasks.</p>
+    </div>
+
+    <div class="blk loop-blk">
+      <div class="loop-grid">
+        <div class="loop rv">
+          <div class="node" data-n="0" style="--lit: var(--cream)"><svg class="icon" viewBox="0 0 64 64"><path d="M20 6v14M44 6v14M12 20h40"/><path d="M16 20v16M48 20v16"/><rect class="fillp" x="23" y="32" width="18" height="22" rx="3"/></svg><span>Try the task</span></div>
+          <svg class="arrow a-r" viewBox="0 0 48 16" aria-hidden="true"><path d="M2 8h42M36 2l8 6-8 6"/></svg>
+          <div class="node" data-n="1" style="--lit: var(--coral-tint)"><svg class="icon" viewBox="0 0 64 64"><circle class="fillp" cx="32" cy="32" r="22"/><path d="M24 24l16 16M40 24 24 40"/></svg><span>Fail</span></div>
+          <div class="again"><svg class="arrow a-u" viewBox="0 0 16 48" aria-hidden="true"><path d="M8 46V4M2 12l6-8 6 8"/></svg><span class="label soft">again</span></div>
+          <svg class="arrow a-d" viewBox="0 0 16 48" aria-hidden="true"><path d="M8 2v42M2 36l6 8 6-8"/></svg>
+          <div class="node" data-n="3" style="--lit: var(--teal-tint)"><svg class="icon" viewBox="0 0 64 64"><rect class="fillp" x="6" y="12" width="34" height="28" rx="4"/><rect class="fillp" x="22" y="26" width="36" height="28" rx="4"/><path d="M31 40l6 6 11-12"/></svg><span>Verify it in a new scene</span></div>
+          <svg class="arrow a-l" viewBox="0 0 48 16" aria-hidden="true"><path d="M46 8H4M12 2 4 8l8 6"/></svg>
+          <div class="node" data-n="2" style="--lit: var(--cream)"><svg class="icon" viewBox="0 0 64 64"><rect class="fillp" x="10" y="10" width="36" height="44" rx="5"/><path d="M18 24h20M18 34h12"/><path class="fillp" d="M36 46l16-16 6 6-16 16-8 2z"/></svg><span>Write a note</span></div>
+          <div class="loop-note-at"><span class="mark loop-mark" data-state="fail"></span></div>
+        </div>
+        <div class="library rv" style="--i: 1">
+          <p class="label soft">Experience library</p>
+          <div class="lib-notes">
+            <p class="note">Measure inward overlap when pinching a thin exposed rim<span class="src">GPT-6 Astra library</span></p>
+            <p class="note">Oblique pickup below an upright flange edge<span class="src">GPT-6 Astra library</span></p>
+            <p class="note">Measure stationary feature depth with wrist parallax<span class="src">GPT-6 Astra library</span></p>
+            <p class="note loop-note">Lift an exposed fastener by its head.<span class="src">GPT-6 Astra library, verified in a new scene</span></p>
+          </div>
+          <p class="cap">Only notes verified in new scenes of the practice tasks enter the library, which stays frozen during evaluation.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="blk pair-blk">
+      <p class="blk-note rv"><b>Unseen tasks.</b> After practicing on 12 environments, each model is evaluated on 12 held-out tasks with and without its frozen experience library.</p>
+      <div class="seg pair-seg rv" role="group" aria-label="Unseen task">
+        <button type="button" aria-pressed="true" data-pair="chim">Cap a chimney · GPT-6 Astra</button>
+        <button type="button" aria-pressed="false" data-pair="putt">Putt a golf ball into the cup · Gemini 4 Hydrogen</button>
+      </div>
+      <div class="pair rv">
+        <figure class="pane">
+          <div class="frame"><video muted playsinline preload="metadata"></video><span class="pane-goal"><span class="pred" data-state="off"></span><span class="mark" data-state="fail" hidden></span></span><span class="badge"></span></div>
+          <figcaption class="label">Zero-shot</figcaption>
+        </figure>
+        <figure class="pane">
+          <div class="frame"><video muted playsinline preload="metadata"></video><span class="pane-goal"><span class="pred" data-state="off"></span></span><span class="badge"></span></div>
+          <figcaption class="label">With experience</figcaption>
+        </figure>
+      </div>
+      <div class="pair-bar rv"></div>
+    </div>
+
+    <div class="blk num-blk">
+      <div class="split">
+        <div class="stack rv">
+          <p class="label soft">Success on unseen tasks</p>
+          <p class="bignum arrow-num"><span class="soft">25.0%</span><svg viewBox="0 0 48 16" aria-hidden="true"><path d="M2 8h42M36 2l8 6-8 6"/></svg><span class="to">37.5%</span></p>
+          <p class="cap">The average over the two models on 12 unseen tasks, without and with the experience library.</p>
+        </div>
+        <div class="rv" style="--i: 1">
+          <div class="tbl-wrap">
+            <table class="tbl exp-tbl">
+              <thead>
+                <tr><th rowspan="2">Model</th><th colspan="2" class="r">Success rate (%)</th><th colspan="2" class="r">Subgoal progress (%)</th></tr>
+                <tr><th class="r">Zero-shot</th><th class="r">With experience</th><th class="r">Zero-shot</th><th class="r">With experience</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><span class="who"><img loading="lazy" src="assets/b/logos/gpt.svg" alt="">GPT-6 Astra <span class="soft">[High]</span></span></td><td class="r">33.3</td><td class="r"><b>41.7</b></td><td class="r">48.1</td><td class="r"><b>61.9</b></td></tr>
+                <tr><td><span class="who"><img loading="lazy" src="assets/b/logos/gemini.svg" alt="">Gemini 4 Hydrogen <span class="soft">[Med]</span></span></td><td class="r">16.7</td><td class="r"><b>33.3</b></td><td class="r">29.7</td><td class="r"><b>59.0</b></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="cap exp-cap">Subgoal progress is the fraction of goal conditions satisfied when the episode ends.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="rblk" id="robot">
+    <div class="rblk-head">
+      <h3 class="sub rv">Sim-to-real transfer</h3>
+      <p class="rv">We deploy the experience library distilled by GPT-6 Astra in simulation directly onto a real Franka Panda. With no human input, both Astra and Claude Fable 5.2 insert the tube in all five trials and grasp the slide in every trial.</p>
+    </div>
+
+    <div class="seg task-seg rv" role="tablist" aria-label="Task">
+      <button type="button" role="tab" aria-selected="true" data-task="tube">Tube insertion</button>
+      <button type="button" role="tab" aria-selected="false" data-task="slide">Slide mounting</button>
+      <button type="button" role="tab" aria-selected="false" data-task="ms">Microscope</button>
+    </div>
+
+    <div class="rtask" data-panel="trials">
+      <div class="blk race">
+        <p class="blk-note"><b class="race-title"></b> <span class="race-sub"></span></p>
+        <div class="race-tiles"></div>
+        <div class="race-bar"></div>
+        <div class="race-chart">
+          <p class="label soft">Elapsed time of one trial each</p>
+          <div class="race-rows"></div>
+        </div>
+        <p class="cap race-cap"></p>
+      </div>
+
+      <div class="blk replay" data-only="tube">
+        <p class="blk-note"><b>Simulation-distilled experience on the real robot.</b> Astra runs with its frozen library and no human in the loop. Each entry highlights when triggered; click an entry to jump to that step.</p>
+        <div class="split">
+          <div class="replay-notes stack">
+            <button type="button" class="note idle" data-f="84">Check that the tube moves with the gripper before turning it.</button>
+            <button type="button" class="note idle" data-f="133">Turn the closed end down.</button>
+            <p class="cap">The library phrases experience as checks the policy can measure and act on. It also encodes recovery: Astra resolves a wrist twist on its own and backs out to reinsert when the tube jams.</p>
+          </div>
+          <div class="stack replay-main">
+            <div class="frame"><video muted playsinline preload="metadata" data-poster="media/b/robot/s10_astra.jpg" data-src="media/b/robot/s10_astra.mp4"></video><span class="badge tl">Astra + experience</span><span class="badge replay-speed"></span></div>
+            <div class="replay-bar"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="blk coach" data-only="tube">
+        <div class="split">
+          <div class="coach-side stack">
+            <p class="blk-note"><b>Live operator guidance.</b> An operator monitors Astra and provides live verbal corrections.</p>
+            <div class="bubble" data-f="75"><p class="label soft">Operator</p><p class="say">It needs to be more vertical.</p></div>
+            <div class="bubble" data-f="132"><p class="label soft">Operator</p><p class="say">Lower first, then tilt.</p></div>
+            <p>Verbal corrections remain sparse and <b>procedural</b>, specifying what to adjust rather than how to execute it.</p>
+          </div>
+          <div class="stack">
+            <div class="frame"><video muted playsinline preload="metadata" data-poster="media/b/robot/s10_hil.jpg" data-src="media/b/robot/s10_hil.mp4"></video><span class="badge tl">Human-guided</span><span class="badge">30× speed</span></div>
+            <div class="coach-bar"></div>
+          </div>
+        </div>
+      </div>
+
+      <details class="drop s2r">
+        <summary>Simulation and real robot, step by step</summary>
+        <div>
+          <p class="blk-note">The same four steps in a PhysHow environment and on the real robot. Hover over or tap a step to play both.</p>
+          <div class="s2r-grid"></div>
+        </div>
+      </details>
+    </div>
+
+    <div class="rtask ms" data-panel="ms" hidden>
+      <div class="blk">
+        <p class="blk-note"><b>Loading a slide onto a microscope.</b> The four conditions load a slide onto a real microscope stage: grasp it in its box, pull it out, place it on the stage and clamp it. One trial each.</p>
+        <div class="ms-grid"></div>
+        <div class="ms-bar"></div>
+      </div>
+    </div>
+    </div>
+
+  <div class="res-end">
+    <p class="lede rv">Practice in verified simulation environments translates <b>procedural knowledge</b> into transferable <b>physical experience</b>: written guides and live operators specify what to do, while practice supplies how to execute it.</p>
+  </div>
+</section>
+<section class="container sec" id="faq">
+  <header class="part"><h2>FAQ</h2></header>
+  <div class="faq">
+  <details class="drop">
+    <summary>How do you prevent the coding agent from faking progress in simulation?</summary>
+    <div><p>With open simulator access, coding agents often teleport objects or overwrite joint angles directly in code. We lock the MuJoCo solver, robot controller, and evaluator behind a read-only state interface: the synthesis agent authors only assets, scene distributions, transition rules, predicates, safety constraints, and the expert policy, ensuring that progress arises from physical contact and dynamics.</p></div>
+  </details>
+  <details class="drop">
+    <summary>How are non-rigid phenomena such as liquid filling or breakage modeled?</summary>
+    <div><p>For phenomena beyond rigid-body contact—including liquid flow, cutting, latching, and breakage—the synthesis agent implements state-triggered transition rules over ground-truth simulator variables. For instance, water volume increases only while the valve is open and the container opening remains aligned beneath the spout, and spills once the filled tube tilts far enough for the water surface to reach its rim.</p></div>
+  </details>
+  <details class="drop">
+    <summary>Why verify across five sampled scenes instead of a single nominal layout?</summary>
+    <div><p>Passing on one layout leaves two failure modes: perturbed objects may spawn in collision or out of reach, and an expert with hardcoded coordinates fails once poses shift. Testing initial static equilibrium and fail-to-pass checks across five draws from the scene sampler ensures that both scene geometry and the closed-loop expert generalize across layout variations.</p></div>
+  </details>
+  <details class="drop">
+    <summary>Do evaluated robot policies have access to simulator state or transition rules?</summary>
+    <div><p>No. Environments separate privileged verification from restricted policy execution over the same action space. Transition rules, predicates, and the expert read ground-truth MuJoCo state, while evaluated agentic and VLA policies observe only the task instruction, RGB camera views, and proprioception.</p></div>
+  </details>
+  <details class="drop">
+    <summary>How is the action experience library constructed and evaluated?</summary>
+    <div><p>During practice on 12 training environments, an agentic policy reviews failed rollouts to propose operational checks and recovery procedures, retaining only entries that verify on new scenes of those tasks. During evaluation on unseen tasks and on the real Franka robot, the library is frozen, with no test-time updates or human intervention.</p></div>
+  </details>
+  </div>
+</section>
+
+<section class="container sec" id="ack">
+  <header class="part"><h2>Acknowledgements</h2></header>
+  <p class="ack">The authors would like to thank <a href="https://nssmd.github.io/">Zimo Wen</a> (Johns Hopkins University) for assistance with the real-robot experiments, and Prof. <a href="https://med.stanford.edu/profiles/jonliu">Jonathan T.C. Liu</a> (Stanford University), <a href="https://lucky-wang-chenlong.github.io/">Chenlong Wang</a> (Johns Hopkins University) and <a href="https://shanshanzhong.me/">Shanshan Zhong</a> (Carnegie Mellon University) for the helpful discussions.</p>
+</section>
+
+<section class="container sec" id="cite">
+  <header class="part"><h2>Citation</h2></header>
+  <div class="bib">
+    <button class="btn btn-small bib-copy" type="button">Copy</button>
+<pre class="code"><code id="bib">@article{chen2026physhow,
+  title={{PhysHow}: Grounding Procedural Knowledge into Physical Experience},
+  author={Chen, Jieneng and Shen, Ruihong and Qian, Chengxin and Han, Evans and Zhou, Haowen and Wu, Sean and Tenenbaum, Joshua B. and He, Zhanpeng and Zou, James and Wu, Jiajun},
+  journal={arXiv preprint arXiv:2612.17324},
+  year={2026}
+}</code></pre>
+  </div>
+</section>
+
+<footer class="container foot cap">© 2026 The PhysHow authors</footer>
+</main>
+<!-- where the reader is, down the left edge: one stop per section; each stop scrolls to its section -->
+<nav class="pnav" id="pnav" aria-label="Sections">
+  <span class="pnav-track"><i class="pnav-fill"></i></span>
+  <a href="#top" data-sec="top"><b></b><span>Overview</span></a>
+  <a href="#how" data-sec="how"><b></b><span>Method</span></a>
+  <a href="#studio" data-sec="studio"><b></b><span>Studio</span></a>
+  <a href="#results" data-sec="results"><b></b><span>Results</span></a>
+  <a href="#faq" data-sec="faq"><b></b><span>FAQ</span></a>
+  <a href="#cite" data-sec="cite"><b></b><span>Citation</span></a>
+</nav>
+<script src="vendor/gsap/gsap.min.js"></script>
+<script type="module" src="src/js/story.js"></script>
+<script type="module" src="src/js/results.js"></script>
+</body>
+</html>

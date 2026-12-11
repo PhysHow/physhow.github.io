@@ -1,0 +1,15 @@
+/* how: the blocks of the section, the module headings, the key ideas. */
+.how-block + .how-block { margin-top: calc(var(--sec) * .6); }
+.how-block > .sub { margin-bottom: 1.25rem; }
+
+/* the two modules of "Writing and checking the environment": a heading and a paragraph beside their picture */
+.mod-title { font-size: var(--t-lead); line-height: var(--l-lead); font-weight: 700; }
+.mod-text { text-wrap: pretty; }
+.mod-title + .mod-text { margin-top: .5rem; }
+.how-block > .split + .split { margin-top: calc(var(--sec) * .4); }
+
+/* key ideas */
+.ideas { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem var(--gap); }
+@media (min-width: 768px) { .ideas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.ideas li { padding-top: 1rem; border-top: var(--w1) solid var(--rule); text-wrap: pretty; }
+.ideas b { display: block; margin-bottom: .25rem; }
