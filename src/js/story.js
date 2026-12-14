@@ -1,4 +1,4 @@
-// The story sections (owner A), plus a behaviour of the whole page: `.rv` elements appear on entering the viewport.
+// Section navigation and viewport animations.
 import "./story/reveal.js";
 import "./story/pnav.js";
 import "./story/hero.js";

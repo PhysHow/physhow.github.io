@@ -1,5 +1,5 @@
 // On a real robot: four conditions on one clock, the annotated replay, the coaching, simulation beside the real robot,
-// and the microscope (film S10, PhysHow-demo-v2/web/js/shots/s10.js and tools/s10/extract.py).
+// and the microscope.
 import { setState, clock as mss } from "../lib/util.js";
 import { Clock, playBar } from "./clock.js";
 

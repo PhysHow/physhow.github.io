@@ -1,4 +1,8 @@
 /* PhysHow-Studio */
+.studio-dataset { display: inline-flex; align-self: flex-start; align-items: center; gap: .4em;
+  color: var(--coral-deep); font-size: var(--t-body); font-weight: 700; text-underline-offset: .2em; }
+.studio-dataset svg { flex: none; }
+.studio-dataset:hover { color: var(--ink); }
 .studio-tabs { margin-bottom: 2rem; }
 
 /* ---- map: stats, legend-filter and switch on 4 columns, the map on 8 ---- */

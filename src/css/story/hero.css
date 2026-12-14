@@ -36,7 +36,10 @@
 .org-mit { height: 2.3rem; }
 
 .hero-links { display: flex; flex-wrap: wrap; justify-content: center; gap: .625rem; margin-top: calc(var(--gap-v) + .25rem); }
-.hero-links .soon { font-size: var(--t-label); }
+@media (max-width: 519px) {
+  .hero-links { display: grid; grid-template-columns: repeat(2, 1fr); }
+  .hero-links .btn { padding-inline: .875rem; }
+}
 .hero-links svg { flex: none; }
 .hero-lede { margin: clamp(1.5rem, 1rem + 2vw, 3rem) auto 0; text-align: center; }
 

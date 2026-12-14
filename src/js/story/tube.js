@@ -2,7 +2,7 @@
 // the moment the tube reached the demonstration's fill under the stream, and a second attempt that the simulator runs
 // on from its saved state of that moment to the last step. The readings, the checks, the step marks, the notes and
 // their leaders are a function of the frame alone; the numbers and predicates come from the recorded episodes
-// (data/a/tube_s4.json, written by tools/media_a.py).
+// (data/a/tube_s4.json).
 import { watch, setState, reducedMotion } from "../lib/util.js";
 
 const response = await fetch("data/a/tube_s4.json");

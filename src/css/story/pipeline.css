@@ -133,7 +133,7 @@
 /* ---- 3 verifiable environment ---- */
 .pl-shell { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); grid-template-areas: "top top top" "a arrow b"; align-items: center; gap: .5rem;
   padding: .625rem .375rem; border-radius: var(--r1); background: var(--ink); color: var(--surface); }
-.pl-cmdline { grid-area: top; font-size: var(--t-cap); line-height: 1.5; white-space: pre; }
+.pl-cmdline { grid-area: top; font-size: var(--t-cap); line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
 .pl-vd-a { grid-area: a; justify-self: end; } .pl-shell .pl-vd-arrow { grid-area: arrow; } .pl-vd-b { grid-area: b; justify-self: start; }
 .pl-shell .pl-vd-arrow { stroke: color-mix(in srgb, var(--surface) 60%, transparent); }
 
